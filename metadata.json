@@ -1,0 +1,6 @@
+{
+  "name": "Dream Pixel Technology",
+  "description": "Official website of Dream Pixel Technology - Fast & Trusted Cyber Cafe, E-Governance & Digital Services in Khatima.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
