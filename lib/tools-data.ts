@@ -1,0 +1,814 @@
+export interface ToolStep {
+  stepNumber: number;
+  titleEn: string;
+  titleHi: string;
+  descriptionEn: string;
+  descriptionHi: string;
+}
+
+export interface ToolFaq {
+  questionEn: string;
+  questionHi: string;
+  answerEn: string;
+  answerHi: string;
+}
+
+export interface ToolMetadata {
+  id: string;
+  nameEn: string;
+  nameHi: string;
+  taglineEn: string;
+  taglineHi: string;
+  category: 'pdf' | 'image' | 'govt' | 'utility';
+  categoryLabelEn: string;
+  categoryLabelHi: string;
+  badge: string;
+  iconName: string;
+  shortDescEn: string;
+  shortDescHi: string;
+  longDescriptionEn: string;
+  longDescriptionHi: string;
+  keyFeaturesEn: string[];
+  keyFeaturesHi: string[];
+  supportedFormatsEn: string;
+  supportedFormatsHi: string;
+  privacyGuaranteeEn: string;
+  privacyGuaranteeHi: string;
+  steps: ToolStep[];
+  faqs: ToolFaq[];
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
+}
+
+export interface ToolCategory {
+  id: 'all' | 'pdf' | 'image' | 'govt' | 'utility';
+  nameEn: string;
+  nameHi: string;
+  icon: string;
+  descriptionEn: string;
+  descriptionHi: string;
+}
+
+export const TOOL_CATEGORIES: ToolCategory[] = [
+  {
+    id: 'all',
+    nameEn: 'All Free Tools',
+    nameHi: 'सभी मुफ्त टूल्स',
+    icon: 'Sparkles',
+    descriptionEn: 'Browse all browser-based PDF, image, photo & utility tools.',
+    descriptionHi: 'ब्राउज़र आधारित सभी 10+ उपयोगी टूल्स देखें।',
+  },
+  {
+    id: 'pdf',
+    nameEn: 'PDF Tools',
+    nameHi: 'पीडीएफ टूल्स',
+    icon: 'FileText',
+    descriptionEn: 'Merge, split, compress, and organize PDF documents.',
+    descriptionHi: 'पीडीएफ मर्ज, स्प्लिट और सुरक्षित बनाएं।',
+  },
+  {
+    id: 'image',
+    nameEn: 'Image & Photo',
+    nameHi: 'फोटो एवं कंप्रेस',
+    icon: 'ImageIcon',
+    descriptionEn: 'Compress MB to KB, join images side-by-side, enhance scans.',
+    descriptionHi: 'फोटो साइज कम करें, दो फोटो जोड़ें व साफ स्कैन बनाएं।',
+  },
+  {
+    id: 'govt',
+    nameEn: 'Govt Exam & Forms',
+    nameHi: 'सरकारी फॉर्म व परीक्षा',
+    icon: 'FileBadge',
+    descriptionEn: 'Resize photo & signature for SSC, UPSC, Police & UKSSSC forms.',
+    descriptionHi: 'SSC, UPSC, UKSSSC व पुलिस भर्ती हेतु फोटो-साइन रीसाइज व पासपोर्ट शीट।',
+  },
+  {
+    id: 'utility',
+    nameEn: 'Smart Utilities & QR',
+    nameHi: 'क्यूआर व कनवर्टर',
+    icon: 'QrCode',
+    descriptionEn: 'Instant UPI QR code generator and image format converter.',
+    descriptionHi: 'UPI पेमेंट क्यूआर कोड बनाएं व इमेज फॉर्मेट तुरंत बदलें।',
+  },
+];
+
+export const TOOLS_DATA: ToolMetadata[] = [
+  {
+    id: 'merge-pdf',
+    nameEn: 'Merge Multiple PDFs',
+    nameHi: 'पीडीएफ मर्ज करें (Merge PDF Online)',
+    taglineEn: 'Combine 2 or more PDF documents into a single organized file in seconds.',
+    taglineHi: 'दो या दो से अधिक पीडीएफ फाइलों को जोड़कर एक सिंगल पीडीएफ बनाएं।',
+    category: 'pdf',
+    categoryLabelEn: 'PDF Tools',
+    categoryLabelHi: 'पीडीएफ टूल्स',
+    badge: 'Most Popular',
+    iconName: 'Combine',
+    shortDescEn: 'Combine multiple PDF files (e.g. Aadhaar, Marksheet, Domicile) in custom order with 100% privacy and zero server upload.',
+    shortDescHi: 'आधार कार्ड, मार्कशीट, निवास प्रमाण पत्र आदि कई पीडीएफ फाइलों को एक साथ जोड़ें। पूरी तरह सुरक्षित और तेज।',
+    longDescriptionEn: 'Our online PDF merger allows you to combine multiple PDF files into one clean, continuous document right inside your browser. Whether you need to attach educational certificates for UKSSSC or SSC government job applications, compile bank statements for loan approvals, or organize office reports, this tool merges your documents in seconds without sending your confidential data to any external server.',
+    longDescriptionHi: 'हमारा ऑनलाइन पीडीएफ मर्जर आपको कई पीडीएफ दस्तावेजों को एक क्रमबद्ध फाइल में जोड़ने की सुविधा देता है। चाहे सरकारी नौकरी (UKSSSC, SSC) के लिए मार्कशीट और आधार एक साथ लगाना हो, या बैंक स्टेटमेंट और बिल एक फाइल में तैयार करना हो—यह टूल बिना किसी सर्वर अपलोड के सीधे आपके फोन या कंप्यूटर के ब्राउज़र में काम करता है।',
+    keyFeaturesEn: [
+      'Zero server upload — 100% private client-side processing',
+      'Drag, drop, and rearrange files in any preferred sequence',
+      'Preserves original crystal-clear resolution and bookmarks',
+      'Supports large files without annoying limits or watermarks',
+      'Instant download with one click on mobile or desktop'
+    ],
+    keyFeaturesHi: [
+      'कोई सर्वर अपलोड नहीं — आपके डिवाइस में 100% सुरक्षित और प्राइवेट',
+      'फाइलों को अपनी पसंद के क्रम में आसानी से लगाएं',
+      'ओरिजिनल क्वालिटी और फॉन्ट बिल्कुल साफ सुरक्षित रहते हैं',
+      'बिना किसी वॉटरमार्क और बिना किसी शुल्क के तुरंत डाउनलोड',
+      'मोबाइल फोन और कंप्यूटर दोनों पर सुपरफास्ट'
+    ],
+    supportedFormatsEn: 'PDF (.pdf)',
+    supportedFormatsHi: 'पीडीएफ (.pdf)',
+    privacyGuaranteeEn: 'Files are processed locally via WebAssembly in your browser memory. Dream Pixel Technology never reads, stores, or transmits your files.',
+    privacyGuaranteeHi: 'फाइलें सीधे आपके ब्राउज़र में प्रोसेस होती हैं। ड्रीम पिक्सल टेक्नोलॉजी कभी भी आपकी फाइलों को स्टोर या शेयर नहीं करती।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload PDF Files',
+        titleHi: 'पीडीएफ फाइलें चुनें',
+        descriptionEn: 'Click the upload box or drag and drop 2 or more PDF files you want to combine.',
+        descriptionHi: 'अपलोड बॉक्स पर क्लिक करें या जिन पीडीएफ फाइलों को जोड़ना है उन्हें चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Arrange Sequence & Review',
+        titleHi: 'क्रम चेक करें',
+        descriptionEn: 'Verify the list of selected files. Remove any unwanted file or add more.',
+        descriptionHi: 'चयनित फाइलों की लिस्ट देखें और आवश्यकतानुसार क्रम चेक करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Merge & Download',
+        titleHi: 'मर्ज करें और डाउनलोड करें',
+        descriptionEn: 'Click "Merge & Download PDF" to instantly generate and save your combined file.',
+        descriptionHi: '"मर्ज करें और डाउनलोड करें" बटन दबाएं और तुरंत अपनी फाइल सेव करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'Is my data secure while merging PDFs online?',
+        questionHi: 'क्या ऑनलाइन पीडीएफ मर्ज करते समय मेरी फाइल सुरक्षित रहती है?',
+        answerEn: 'Yes, 100%! All processing happens locally on your device using JavaScript and WebAssembly. Your confidential documents are never uploaded to any remote server.',
+        answerHi: 'जी हाँ, 100% सुरक्षित है! सारा काम आपके मोबाइल/कंप्यूटर के ब्राउज़र में ही होता है, कोई भी फाइल किसी सर्वर पर नहीं भेजी जाती।'
+      },
+      {
+        questionEn: 'Can I merge Aadhaar Card and 10th Marksheet for job forms?',
+        questionHi: 'क्या मैं नौकरी के फॉर्म हेतु आधार और 10वीं मार्कशीट मर्ज कर सकता हूँ?',
+        answerEn: 'Absolutely. Many exam portals like SSC, UKSSSC, and UPSC require all educational and ID proofs in a single combined PDF under 2MB. This tool is perfect for that.',
+        answerHi: 'बिल्कुल। एसएससी, पुलिस भर्ती और उत्तराखंड यूकेएसएसएससी के फॉर्म में सभी डाक्यूमेंट्स एक सिंगल पीडीएफ में अपलोड करने होते हैं।'
+      },
+      {
+        questionEn: 'Is there any limit or watermark added to the merged PDF?',
+        questionHi: 'क्या मर्ज की गई पीडीएफ में कोई वॉटरमार्क आता है?',
+        answerEn: 'No! There is zero watermark and no hidden fee. The exported file is 100% clean and ready for official submission.',
+        answerHi: 'नहीं! इसमें कोई वॉटरमार्क नहीं आता। आपको बिल्कुल साफ और ओरिजिनल क्वालिटी फाइल मिलती है।'
+      }
+    ],
+    seoTitle: 'Merge PDF Online Free — Combine Multiple PDF Files in Browser | Dream Pixel Khatima',
+    seoDescription: 'Merge multiple PDF documents into a single file for free. Fast, private, zero server upload, no watermarks. Perfect for SSC, UPSC, and UKSSSC online form submissions.',
+    keywords: ['merge pdf online', 'combine pdf files free', 'pdf merger khatima', 'merge documents for ssc uksssc', 'online pdf joiner']
+  },
+  {
+    id: 'img-to-pdf',
+    nameEn: 'Images to PDF Maker',
+    nameHi: 'फोटो से पीडीएफ बनाएं (Images to PDF Converter)',
+    taglineEn: 'Convert multiple JPG, PNG or WEBP photos into a clean printable PDF.',
+    taglineHi: 'गैलरी की फोटो व डाक्यूमेंट्स को उच्च क्वालिटी प्रिंटेबल पीडीएफ में बदलें।',
+    category: 'pdf',
+    categoryLabelEn: 'PDF Tools',
+    categoryLabelHi: 'पीडीएफ टूल्स',
+    badge: 'Fast & HD',
+    iconName: 'FileStack',
+    shortDescEn: 'Turn phone camera snaps of documents, certificates, or bills into professional A4 or Letter PDFs.',
+    shortDescHi: 'मोबाइल से खींचे फोटो, बिल और मार्कशीट को साफ-सुथरे A4 साइज पीडीएफ डॉक्यूमेंट में कन्वर्ट करें।',
+    longDescriptionEn: 'Easily turn phone photos, scanned receipts, assignments, or ID card photos into a clean, standardized PDF file. You can select page orientation (Portrait or Landscape), adjust margins, and download high-resolution multi-page PDF documents ideal for official email submissions, college assignments, and government portal uploads.',
+    longDescriptionHi: 'मोबाइल कैमरे से खींची गई तस्वीरों, रसीदों, असाइनमेंट या पहचान पत्रों को एक सुंदर A4 साइज पीडीएफ में बदलें। आप पेज ओरिएंटेशन (पोर्ट्रेट या लैंडस्केप) और मार्जिन सेट कर सकते हैं। यह कॉलेज प्रोजेक्ट, नौकरी आवेदन और ऑफिशियल ईमेल के लिए सबसे उपयुक्त टूल है।',
+    keyFeaturesEn: [
+      'Batch upload multiple images at once from gallery or camera',
+      'Choose Portrait or Landscape orientation with custom margins',
+      'Auto-fits pictures to standard A4 sheet size',
+      'High-speed conversion without image compression distortion',
+      'Ready for printing on any color or black & white printer'
+    ],
+    keyFeaturesHi: [
+      'गैलरी से एक साथ कई फोटो सेलेक्ट करें',
+      'पोर्ट्रेट या लैंडस्केप ओरिएंटेशन और मार्जिन चुनें',
+      'फोटो को अपने आप A4 पेज साइज में फिट करता है',
+      'फोटो क्वालिटी बिना खराब हुए हाई-डेफिनिशन पीडीएफ',
+      'दुकान पर प्रिंट कराने या ऑनलाइन सबमिट करने हेतु तैयार'
+    ],
+    supportedFormatsEn: 'JPG, JPEG, PNG, WEBP, BMP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: 'Processed 100% in your device browser. No image data is stored on remote servers.',
+    privacyGuaranteeHi: 'आपकी तस्वीरें सीधे आपके फोन/कंप्यूटर में कन्वर्ट होती हैं। कोई सर्वर स्टोरेज नहीं है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Select Images',
+        titleHi: 'फोटो चुनें',
+        descriptionEn: 'Pick one or more images from your gallery or desktop.',
+        descriptionHi: 'अपनी गैलरी से वे सभी तस्वीरें चुनें जिन्हें पीडीएफ में बदलना है।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Customize Page Setup',
+        titleHi: 'पेज सेटिंग चुनें',
+        descriptionEn: 'Select Portrait (Vertical) or Landscape (Horizontal) and set margins.',
+        descriptionHi: 'पेज का रुख (पोर्ट्रेट या लैंडस्केप) और मार्जिन चुनें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Convert & Save PDF',
+        titleHi: 'पीडीएफ बनाएं व डाउनलोड करें',
+        descriptionEn: 'Click Convert to PDF to generate and download your high-quality file.',
+        descriptionHi: '"कन्वर्ट टू पीडीएफ" दबाएं और फाइल तुरंत डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'How many photos can I convert into one PDF?',
+        questionHi: 'एक पीडीएफ में कितनी फोटो जोड़ सकते हैं?',
+        answerEn: 'You can convert 20, 50, or more photos into a single PDF without limits.',
+        answerHi: 'आप 20, 50 या उससे भी ज्यादा तस्वीरें एक साथ एक पीडीएफ में बदल सकते हैं।'
+      },
+      {
+        questionEn: 'Will the text on my documents stay readable?',
+        questionHi: 'क्या डॉक्यूमेंट पर लिखा टेक्स्ट साफ दिखेगा?',
+        answerEn: 'Yes! The tool preserves the full resolution of your camera captures so text and signatures remain crisp.',
+        answerHi: 'जी हाँ! फोटो की ओरिजिनल क्लैरिटी बनी रहती है ताकि टेक्स्ट और साइन बिल्कुल साफ रहें।'
+      }
+    ],
+    seoTitle: 'Image to PDF Converter Free — JPG & PNG to PDF Online | Dream Pixel Khatima',
+    seoDescription: 'Convert JPG, PNG, and camera photos to high-quality PDF in seconds. Free, private, and custom A4 margin support for citizen and student documents.',
+    keywords: ['image to pdf maker', 'jpg to pdf converter online', 'photo to pdf khatima', 'convert images to pdf free']
+  },
+  {
+    id: 'img-merger',
+    nameEn: 'Image Merger (Side by Side / Grid)',
+    nameHi: 'इमेज मर्जर (दो फोटो जोड़ें — Side by Side)',
+    taglineEn: 'Join two or more photos horizontally, vertically or side-by-side.',
+    taglineHi: 'आधार कार्ड के आगे-पीछे या दो फोटो को एक साथ आसानी से जोड़ें।',
+    category: 'image',
+    categoryLabelEn: 'Image & Photo',
+    categoryLabelHi: 'फोटो एवं कंप्रेस',
+    badge: 'Photo Joiner',
+    iconName: 'Layers',
+    shortDescEn: 'Merge front & back of Aadhaar card, PAN, or multiple photos horizontally or vertically with custom borders.',
+    shortDescHi: 'आधार कार्ड या पैन कार्ड के आगे और पीछे के हिस्से को एक फोटो में जोड़ें।',
+    longDescriptionEn: 'Join multiple photos into a single image seamlessly. Highly recommended for joining the front and back of Aadhaar cards, Voter IDs, Driving Licenses, or before-and-after comparison photos. Customize layout direction (Horizontal side-by-side or Vertical stacked) and border spacing for clean presentation.',
+    longDescriptionHi: 'दो या दो से अधिक तस्वीरों को एक फोटो में जोड़ें। आधार कार्ड के आगे और पीछे का हिस्सा, वोटर आईडी, ड्राइविंग लाइसेंस या पासपोर्ट की दोनों साइड्स एक साथ जोड़ने के लिए यह सबसे बेहतरीन टूल है। आप बॉर्डर का रंग व चौड़ाई भी तय कर सकते हैं।',
+    keyFeaturesEn: [
+      'Horizontal (Side by Side) or Vertical (Stacked) merging',
+      'Grid layout for multiple passport photos or identity cards',
+      'Adjustable border spacing and border background color',
+      'Auto aligns image heights and widths for perfect symmetry',
+      'Instant export in high quality PNG format'
+    ],
+    keyFeaturesHi: [
+      'हॉरिजॉन्टल (अगल-बगल) या वर्टिकल (ऊपर-नीचे) जोड़ने की सुविधा',
+      'बॉर्डर की चौड़ाई और बैकग्राउंड कलर अपनी पसंद अनुसार सेट करें',
+      'दोनों फोटो को बराबर साइज में ऑटो-अलाइन करता है',
+      'आधार कार्ड, वोटर कार्ड व पैन कार्ड हेतु बेस्ट टूल',
+      'हाई क्वालिटी पीएनजी में तुरंत डाउनलोड'
+    ],
+    supportedFormatsEn: 'JPG, PNG, WEBP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: 'Rendered directly on your device HTML5 Canvas. Zero data leaves your computer/mobile.',
+    privacyGuaranteeHi: 'सीधे आपके फोन/पीसी के कैनवास पर तैयार होता है। कोई डाटा बाहर नहीं जाता।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload 2 or More Photos',
+        titleHi: 'दो या अधिक फोटो चुनें',
+        descriptionEn: 'Upload front and back pictures of your document or any images.',
+        descriptionHi: 'अपने डॉक्यूमेंट के आगे और पीछे की फोटो चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Select Direction & Border',
+        titleHi: 'दिशा व बॉर्डर चुनें',
+        descriptionEn: 'Pick Side by Side (Horizontal) or Stacked (Vertical), and set border thickness.',
+        descriptionHi: 'अगल-बगल या ऊपर-नीचे का विकल्प चुनें और बॉर्डर सेट करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Combine & Download',
+        titleHi: 'जोड़ें और डाउनलोड करें',
+        descriptionEn: 'Preview the unified image and download in crystal clear resolution.',
+        descriptionHi: 'जुड़ी हुई फोटो का प्रीव्यू देखें और डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'How to join front and back of Aadhaar card in one photo?',
+        questionHi: 'आधार कार्ड के आगे और पीछे का भाग एक फोटो में कैसे जोड़ें?',
+        answerEn: 'Upload both pictures into this tool, select "Side by Side (Horizontal)" layout, and click Join Images. You will get a single combined photo instantly.',
+        answerHi: 'दोनों फोटो अपलोड करें, "Horizontal (Side by Side)" विकल्प चुनें और "Join Images" दबाएं। तुरंत एक सिंगल फोटो मिल जाएगी।'
+      }
+    ],
+    seoTitle: 'Join Two Images Online — Merge Front & Back ID Photos | Dream Pixel Khatima',
+    seoDescription: 'Join two photos side by side or vertically online for free. Perfect for merging front and back of Aadhaar card, PAN card, and driving license.',
+    keywords: ['join two photos online', 'merge aadhaar front and back', 'image joiner online free', 'photo side by side maker']
+  },
+  {
+    id: 'img-compressor',
+    nameEn: 'Image Compressor (KB Reducer)',
+    nameHi: 'इमेज कंप्रेसर (KB साइज कम करें)',
+    taglineEn: 'Reduce photo MB/KB size with adjustable quality for faster uploads.',
+    taglineHi: 'फोटो की क्वालिटी बनाए रखते हुए फाइल साइज (MB to KB) तुरंत कम करें।',
+    category: 'image',
+    categoryLabelEn: 'Image & Photo',
+    categoryLabelHi: 'फोटो एवं कंप्रेस',
+    badge: 'KB Reducer',
+    iconName: 'Minimize2',
+    shortDescEn: 'Compress large 5MB camera photos down to 50KB, 100KB, or 200KB for job portals without blurriness.',
+    shortDescHi: '5MB की बड़ी फोटो को 50KB या 100KB में कम करें ताकि ऑनलाइन फॉर्म में आसानी से अपलोड हो सके।',
+    longDescriptionEn: 'Most online recruitment portals (SSC, UPSC, NTA, UKSSSC, State Police) restrict image uploads to strictly under 50KB or 100KB. Our intelligent client-side image compressor balances compression algorithms to minimize file weight while preserving facial details, document text, and signatures.',
+    longDescriptionHi: 'सरकारी नौकरी फॉर्म और एडमिशन पोर्टलों पर फोटो साइज 20KB से 50KB या 100KB के बीच ही अपलोड होती है। यह टूल बिना चेहरे या लिखावट को धुंधला किए फाइल का साइज तुरंत घटाता है।',
+    keyFeaturesEn: [
+      'Target KB selector (e.g. 50KB, 100KB, 200KB, 500KB)',
+      'Real-time before & after file size comparison',
+      'Dual slider for manual quality and dimension control',
+      'Retains clean color profile and sharpness',
+      'Super fast execution in under 1 second'
+    ],
+    keyFeaturesHi: [
+      'मनचाहा साइज (जैसे 50KB, 100KB, 200KB) चुनने की सुविधा',
+      'कंप्रेस करने से पहले और बाद का साइज लाइव देखें',
+      'फोटो की चमक और शार्पनेस सुरक्षित रहती है',
+      'सरकारी फॉर्म में 100% स्वीकार्य',
+      '1 सेकंड से भी कम समय में तैयार'
+    ],
+    supportedFormatsEn: 'JPG, PNG, WEBP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: 'Instant in-memory processing. Your photos are never sent across the internet.',
+    privacyGuaranteeHi: '100% इन-मेमोरी प्रोसेसिंग। आपकी फोटो इंटरनेट पर कहीं नहीं भेजी जाती।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Heavy Photo',
+        titleHi: 'बड़ी फोटो चुनें',
+        descriptionEn: 'Select any large image from your camera or gallery.',
+        descriptionHi: 'गैलरी से कोई भी फोटो चुनें जिसका साइज कम करना हो।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Adjust Quality or Target KB',
+        titleHi: 'साइज सेट करें',
+        descriptionEn: 'Move the quality slider or pick a preset like 50KB or 100KB.',
+        descriptionHi: 'क्वालिटी स्लाइडर से मनचाहा साइज (जैसे 50KB) सेट करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Compress & Save',
+        titleHi: 'कंप्रेस करें व डाउनलोड करें',
+        descriptionEn: 'Review the reduced size and download your optimized image.',
+        descriptionHi: 'नया साइज देखें और कम्प्रेस्ड फोटो डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'How to reduce photo size to 50KB for online form?',
+        questionHi: 'सरकारी फॉर्म हेतु फोटो साइज 50KB कैसे करें?',
+        answerEn: 'Upload your photo, set the Target Max Size to 50KB, and click Compress. The tool will automatically scale the image to stay below 50KB while retaining high clarity.',
+        answerHi: 'फोटो अपलोड करें, टारगेट साइज 50KB चुनें और कंप्रेस बटन दबाएं। तुरंत 50KB के अंदर फोटो मिल जाएगी।'
+      }
+    ],
+    seoTitle: 'Compress Image to 50KB / 100KB Online Free — KB Reducer | Dream Pixel Khatima',
+    seoDescription: 'Reduce image size in KB online without losing quality. Compress photo to 20KB, 50KB, 100KB for SSC, UPSC, and online job portal uploads.',
+    keywords: ['image compressor kb reducer', 'compress image to 50kb online', 'reduce photo size in kb free', 'image resizer for online forms']
+  },
+  {
+    id: 'passport-maker',
+    nameEn: 'Passport Size Photo Sheet Maker',
+    nameHi: 'पासपोर्ट साइज फोटो मेकर (Passport Photo Grid 4x6 / A4)',
+    taglineEn: 'Create 6, 8, 12 or 16 passport size photos on a printable 4x6 / A4 sheet.',
+    taglineHi: 'सिंगल फोटो से 6, 8, 12 या 16 पासपोर्ट फोटो की प्रिंटेबल शीट बनाएं।',
+    category: 'govt',
+    categoryLabelEn: 'Govt Exam & Forms',
+    categoryLabelHi: 'सरकारी फॉर्म व परीक्षा',
+    badge: 'Print Ready',
+    iconName: 'Camera',
+    shortDescEn: 'Generate multi-copy 4x6 inch or A4 photo sheets with official 3.5cm x 4.5cm dimensions and cutting borders.',
+    shortDescHi: 'एक फोटो से 8 या 16 पासपोर्ट फोटो की प्रिंटेबल शीट तैयार करें। साइबर कैफे में जाकर मात्र ₹10-₹20 में प्रिंट कराएं।',
+    longDescriptionEn: 'Why spend extra at a photo studio when you can create studio-quality printable passport photo sheets yourself? Upload any portrait photo, choose 6, 8, 12, or 16 copies, select 4x6 inch photo paper or standard A4, and pick a clean white or light blue background. Download a high-res 300 DPI sheet ready for direct printing.',
+    longDescriptionHi: 'स्टूडियो के महंगे खर्चे से बचें! अपनी सिंगल फोटो अपलोड करें, 6, 8 या 16 फोटो की शीट बनाएं, सफेद या नीला बैकग्राउंड चुनें और 4x6 या A4 साइज प्रिंटेबल शीट डाउनलोड करें। इसे किसी भी प्रिंटर पर आसानी से प्रिंट किया जा सकता है।',
+    keyFeaturesEn: [
+      'Official 3.5cm x 4.5cm Indian passport standard sizing',
+      'Choice of 6, 8, 12, or 16 photos per sheet',
+      'Supports 4x6 inch glossy photo paper & standard A4 paper',
+      'Includes thin cutting guidelines for neat scissors trimming',
+      'High DPI output for crisp laboratory-grade printing'
+    ],
+    keyFeaturesHi: [
+      'भारत सरकार के आधिकारिक 3.5cm x 4.5cm पासपोर्ट माप के अनुसार',
+      'एक शीट पर 6, 8, 12 या 16 फोटो की संख्या चुनें',
+      '4x6 इंच फोटो पेपर व A4 पेपर दोनों पर सपोर्ट',
+      'काटने में आसानी के लिए कटिंग गाइडलाइन्स',
+      'लैब क्वालिटी प्रिंटिंग हेतु 300 DPI हाई रेजोल्यूशन'
+    ],
+    supportedFormatsEn: 'JPG, PNG, WEBP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: 'All photo composition happens entirely inside your browser. No portrait images are saved or uploaded.',
+    privacyGuaranteeHi: 'आपकी फोटो सुरक्षित है। कोई भी फोटो सर्वर पर सेव नहीं की जाती।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Portrait Photo',
+        titleHi: 'अपनी फोटो अपलोड करें',
+        descriptionEn: 'Select a clear front-facing portrait photo from your gallery.',
+        descriptionHi: 'गैलरी से अपनी सामने देखते हुए खींची गई साफ फोटो चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Select Layout & Copies',
+        titleHi: 'फोटो संख्या व शीट साइज चुनें',
+        descriptionEn: 'Choose 6/8 copies for 4x6 paper or 12/16 copies for A4 paper.',
+        descriptionHi: '4x6 पेपर हेतु 8 फोटो या A4 पेपर हेतु 16 फोटो चुनें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Generate & Print',
+        titleHi: 'शीट बनाएं और प्रिंट करें',
+        descriptionEn: 'Download the print-ready sheet and get it printed at any cyber cafe or color printer.',
+        descriptionHi: 'प्रिंटेबल शीट डाउनलोड करें और किसी भी कैफे से प्रिंट कराएं।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'What is the standard passport photo size in India?',
+        questionHi: 'भारत में पासपोर्ट फोटो का मानक साइज क्या है?',
+        answerEn: 'The official size is 35mm x 45mm (3.5cm x 4.5cm) with 70-80% face coverage on a light background. This tool adheres strictly to this format.',
+        answerHi: 'आधिकारिक साइज 3.5cm x 4.5cm (35mm x 45mm) होता है, जिसमें चेहरा 70-80% भाग कवर करता है।'
+      }
+    ],
+    seoTitle: 'Passport Size Photo Maker Online Free — 4x6 & A4 Printable Sheet | Dream Pixel Khatima',
+    seoDescription: 'Create 6, 8, 12, or 16 passport size photos on a 4x6 or A4 printable sheet for free. Official 3.5cm x 4.5cm Indian passport dimensions with cutting lines.',
+    keywords: ['passport size photo maker online', 'passport photo 4x6 sheet creator', 'free passport photo printable', 'passport photo khatima']
+  },
+  {
+    id: 'govt-resizer',
+    nameEn: 'Govt Job Photo & Sign Resizer',
+    nameHi: 'सरकारी फॉर्म फोटो व साइन रीसाइजर (SSC, UPSC, UKSSSC)',
+    taglineEn: 'Auto resize photo & signature for SSC, UPSC, UKSSSC, Police & NTA exams.',
+    taglineHi: 'SSC, UPSC, पुलिस भर्ती हेतु निर्धारित 20KB-50KB व 10KB-20KB साइन रीसाइज।',
+    category: 'govt',
+    categoryLabelEn: 'Govt Exam & Forms',
+    categoryLabelHi: 'सरकारी फॉर्म व परीक्षा',
+    badge: 'Exam Form 100%',
+    iconName: 'FileBadge',
+    shortDescEn: 'One-click exact pixel & KB resizing for SSC (20-50KB), UPSC, UKSSSC, and Police recruitment forms with zero rejection.',
+    shortDescHi: 'एसएससी, यूपीएससी व उत्तराखंड पुलिस भर्ती हेतु फोटो को 20-50KB व सिग्नेचर को 10-20KB में तुरंत रीसाइज करें।',
+    longDescriptionEn: 'Eliminate government form rejection headaches! Most online exam forms (SSC CGL/CHSL/MTS, UPSC Civil Services/NDA, UKSSSC, Uttarakhand Police, IBPS Banking, Railway RRB) have strict pixel dimensions and file size limits (Photo: 20KB-50KB, 200x230px | Signature: 10KB-20KB, 140x60px). This tool automatically applies the exact aspect ratio, pixel boundaries, and compression presets.',
+    longDescriptionHi: 'सरकारी नौकरी का फॉर्म भरते समय सबसे बड़ी परेशानी फोटो और साइन के रिजेक्शन की होती है। एसएससी, यूपीएससी, उत्तराखंड पुलिस और बैंक भर्ती के लिए फोटो (20KB-50KB) और सिग्नेचर (10KB-20KB) के तय नियम होते हैं। यह टूल एक क्लिक में आपकी फोटो और साइन को 100% सही नाप में तैयार करता है।',
+    keyFeaturesEn: [
+      'Pre-configured presets for SSC, UPSC, UKSSSC, IBPS, and Police',
+      'Exact pixel dimensions (Photo: 200x230px | Sign: 140x60px)',
+      'Strict file size limiter ensuring 100% portal acceptance',
+      'Date of Photo (DOP) and Candidate Name overlay support',
+      'Instant preview with dimension verification check'
+    ],
+    keyFeaturesHi: [
+      'SSC, UPSC, UKSSSC, पुलिस भर्ती के लिए रेडीमेड प्रीसेट',
+      'एक्यूरेट पिक्सल साइज (फोटो 200x230px | साइन 140x60px)',
+      'फाइल साइज 20KB-50KB और 10KB-20KB की सीमा में फिक्स',
+      'फोटो पर नाम और तारीख (DOP) लिखने का विकल्प',
+      'अपलोड रिजेक्शन का 0% खतरा'
+    ],
+    supportedFormatsEn: 'JPG, JPEG',
+    supportedFormatsHi: 'जेपीजी, जेपीईजी',
+    privacyGuaranteeEn: '100% confidential. No sensitive biometric or signature images are logged or uploaded.',
+    privacyGuaranteeHi: 'आपका सिग्नेचर और फोटो पूर्णतः गोपनीय हैं। कोई सर्वर स्टोरेज नहीं है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Choose Target (Photo or Signature)',
+        titleHi: 'फोटो या सिग्नेचर चुनें',
+        descriptionEn: 'Select whether you are resizing a Candidate Photograph or Signature.',
+        descriptionHi: 'चुनें कि आपको फोटो रीसाइज करना है या हस्ताक्षर (साइन)।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Select Exam Preset',
+        titleHi: 'परीक्षा प्रीसेट चुनें',
+        descriptionEn: 'Pick SSC (20-50KB), UPSC, UKSSSC, or Custom dimensions.',
+        descriptionHi: 'SSC, UPSC या UKSSSC में से अपना एग्जाम चुनें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Auto-Resize & Download',
+        titleHi: 'रीसाइज करें और डाउनलोड करें',
+        descriptionEn: 'Get perfectly sized, zero-error image ready to upload on the exam portal.',
+        descriptionHi: 'तुरंत सही साइज में फाइल डाउनलोड कर फॉर्म में अपलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'What are the photo and signature specifications for SSC exams?',
+        questionHi: 'एसएससी परीक्षा के लिए फोटो और साइन का क्या साइज चाहिए?',
+        answerEn: 'For SSC: Photograph must be JPEG between 20 KB to 50 KB (approx 3.5 cm width x 4.5 cm height / 200x230 px). Signature must be between 10 KB to 20 KB (approx 4.0 cm width x 2.0 cm height / 140x60 px).',
+        answerHi: 'एसएससी हेतु फोटो 20KB से 50KB (200x230px) और सिग्नेचर 10KB से 20KB (140x60px) जेपीजी फॉर्मेट में होना आवश्यक है।'
+      }
+    ],
+    seoTitle: 'Govt Job Photo & Signature Resizer Online — SSC, UPSC, UKSSSC | Dream Pixel Khatima',
+    seoDescription: 'Auto resize photo to 20-50KB and signature to 10-20KB for SSC, UPSC, UKSSSC, Uttarakhand Police, and NTA forms without rejection.',
+    keywords: ['ssc photo resizer online', 'signature resizer 10 to 20 kb', 'govt job photo size converter', 'uksssc photo signature resizer']
+  },
+  {
+    id: 'doc-scanner-fx',
+    nameEn: 'Document Scanner & Contrast Enhancer',
+    nameHi: 'डॉक्यूमेंट स्कैनर व B&W एनहांसर (Sharp Photocopy FX)',
+    taglineEn: 'Convert mobile camera photos of pages into sharp photocopier B&W scans.',
+    taglineHi: 'मोबाइल से खींची फोटो को साफ फोटोकॉपी व स्कैनर स्टाइल में बदलें।',
+    category: 'image',
+    categoryLabelEn: 'Image & Photo',
+    categoryLabelHi: 'फोटो एवं कंप्रेस',
+    badge: 'Sharp B&W',
+    iconName: 'Sliders',
+    shortDescEn: 'Remove paper shadows, background yellowing, and creases from mobile camera snapshots.',
+    shortDescHi: 'मोबाइल कैमरे से खींची किताबों या फॉर्म की फोटो में से परछाईं और पीलापन हटाकर साफ सफेद स्कैन बनाएं।',
+    longDescriptionEn: 'When taking photos of book pages, marksheet photocopies, or hand-filled forms with a phone, poor room lighting and shadows often cause portal rejection. This tool applies intelligent binarization and adaptive contrast filters to clean the background into pristine white while making handwritten or printed text ultra-sharp black.',
+    longDescriptionHi: 'जब आप फोन से किसी फॉर्म या मार्कशीट की फोटो खींचते हैं तो परछाईं और पीलापन आ जाता है। यह स्कैनर टूल बैकग्राउंड को साफ सफेद और टेक्स्ट को गहरा काला बनाकर असली फोटोकॉपी मशीन जैसा रिजल्ट देता है।',
+    keyFeaturesEn: [
+      'Black & White Photocopy filter with threshold slider',
+      'High-contrast Grayscale enhancement for stamped documents',
+      'Shadow and yellowish tint removal algorithm',
+      'Magic Color filter preserving official colored seals and stamps',
+      'Instant download in crisp, printable format'
+    ],
+    keyFeaturesHi: [
+      'ब्लैक एंड व्हाइट फोटोकॉपी फिल्टर व एडजस्टेबल थ्रेसहोल्ड',
+      'सरकारी मुहर और स्टांप को स्पष्ट दिखाने वाला ग्रेस्केल मोड',
+      'परछाईं और पीलेपन को पूरी तरह साफ करने की तकनीक',
+      'मैजिक कलर फिल्टर जो रंगीन मुहर को सुरक्षित रखता है',
+      'साफ-सुथरा प्रिंटेबल आउटपुट तुरंत डाउनलोड'
+    ],
+    supportedFormatsEn: 'JPG, PNG, WEBP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: 'Real-time HTML5 pixel manipulation in client browser. Zero cloud logging.',
+    privacyGuaranteeHi: 'सीधे आपके ब्राउज़र में पिक्सल क्लीनिंग। कोई क्लाउड सर्वर शामिल नहीं है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Phone Photo',
+        titleHi: 'डॉक्यूमेंट की फोटो अपलोड करें',
+        descriptionEn: 'Select any phone picture of a document, bill, or marksheet.',
+        descriptionHi: 'फोन से खींची गई किसी भी पेज या फॉर्म की फोटो चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Select Filter & Threshold',
+        titleHi: 'फिल्टर व कंट्रास्ट सेट करें',
+        descriptionEn: 'Choose B&W Scan, Grayscale, or Magic Color and adjust sharpness.',
+        descriptionHi: 'B&W स्कैन या ग्रेस्केल चुनें और स्लाइडर से सफाई एडजस्ट करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Export Enhanced Scan',
+        titleHi: 'साफ स्कैन डाउनलोड करें',
+        descriptionEn: 'Download the clean document ready for printing or official upload.',
+        descriptionHi: 'बिल्कुल साफ स्कैन डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'How does this tool remove shadows from photographed pages?',
+        questionHi: 'यह टूल फोटो में से परछाईं कैसे हटाता है?',
+        answerEn: 'It analyzes the luminosity of each pixel, elevating gray/shadow pixels above a threshold to pure white (#ffffff) while darkening ink and text pixels.',
+        answerHi: 'यह बैकग्राउंड के हल्के ग्रे और पीले शेड को सफेद कर देता है और लिखावट को गहरा काला कर देता है।'
+      }
+    ],
+    seoTitle: 'Document Scanner Online Free — Convert Camera Photo to B&W Photocopy | Dream Pixel Khatima',
+    seoDescription: 'Convert phone photos of documents and bills into clean black & white scans. Remove shadows and yellow tint online for free.',
+    keywords: ['document scanner online free', 'photo to b&w scan converter', 'clean document photo online', 'photocopy filter tool']
+  },
+  {
+    id: 'pdf-split',
+    nameEn: 'PDF Page Extractor & Splitter',
+    nameHi: 'पीडीएफ पेज निकालें / स्प्लिट करें (Extract PDF Pages)',
+    taglineEn: 'Extract specific pages from a large PDF document into a new PDF.',
+    taglineHi: 'बड़ी पीडीएफ से मनचाहे पेज (जैसे पेज 1, 3 या 5-10) अलग करके नई पीडीएफ बनाएं।',
+    category: 'pdf',
+    categoryLabelEn: 'PDF Tools',
+    categoryLabelHi: 'पीडीएफ टूल्स',
+    badge: 'Splitter',
+    iconName: 'Scissors',
+    shortDescEn: 'Extract individual pages or custom ranges (e.g. 1, 3, 5-8) from huge PDFs in one click.',
+    shortDescHi: '50 या 100 पेज की बड़ी पीडीएफ से सिर्फ जरूरी पेज अलग करके नई छोटी पीडीएफ फाइल बनाएं।',
+    longDescriptionEn: 'Need only page 1 and page 4 from a 100-page bank statement or government gazette notification? Our PDF Splitter lets you isolate exact single pages or custom page ranges into a separate, lightweight PDF without altering the original file.',
+    longDescriptionHi: 'अगर आपको 50 पेज के डॉक्यूमेंट में से सिर्फ पहला या तीसरा पेज चाहिए, तो यह टूल सिर्फ उन्हीं पेजों को अलग करके एक नई हल्की पीडीएफ फाइल बना देता है। ओरिजिनल फाइल बिल्कुल सुरक्षित रहती है।',
+    keyFeaturesEn: [
+      'Custom page range input (e.g. "1, 3, 5-8")',
+      'Extract single pages or multiple segments',
+      'Drastically reduces file size by discarding unwanted pages',
+      '100% private in-browser extraction via WebAssembly',
+      'Keeps original vector text crisp and searchable'
+    ],
+    keyFeaturesHi: [
+      'मनचाहा पेज नंबर (जैसे "1, 3, 5-8") डालकर निकालने की सुविधा',
+      'अनावश्यक पेज हटाकर फाइल साइज काफी कम हो जाता है',
+      '100% सुरक्षित और प्राइवेट',
+      'टेक्स्ट की सर्च करने योग्य क्वालिटी सुरक्षित रहती है',
+      'एक क्लिक में डाउनलोड'
+    ],
+    supportedFormatsEn: 'PDF (.pdf)',
+    supportedFormatsHi: 'पीडीएफ (.pdf)',
+    privacyGuaranteeEn: 'Page manipulation happens strictly inside your local browser memory.',
+    privacyGuaranteeHi: 'पेज अलग करने का कार्य सीधे आपके स्थानीय ब्राउज़र में होता है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Source PDF',
+        titleHi: 'बड़ी पीडीएफ फाइल अपलोड करें',
+        descriptionEn: 'Select any multi-page PDF document.',
+        descriptionHi: 'जिस पीडीएफ से पेज अलग करने हैं उसे चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Enter Page Numbers',
+        titleHi: 'पेज नंबर दर्ज करें',
+        descriptionEn: 'Specify page numbers or ranges (e.g. "1, 2, 5-7").',
+        descriptionHi: 'जो पेज चाहिए उनके नंबर लिखें (जैसे: "1, 3, 5")।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Extract & Download',
+        titleHi: 'अलग करें व डाउनलोड करें',
+        descriptionEn: 'Click Extract Pages to generate your new targeted PDF.',
+        descriptionHi: '"Extract Pages" दबाएं और नई फाइल डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'How do I specify multiple pages to split?',
+        questionHi: 'कई पेज कैसे अलग करें?',
+        answerEn: 'You can write comma-separated numbers or ranges. For example, typing "1, 3, 5-8" will extract pages 1, 3, 5, 6, 7, and 8.',
+        answerHi: 'आप कॉमा लगाकर या रेंज लिख सकते हैं, जैसे "1, 3, 5-8" लिखने पर पेज 1, 3, 5, 6, 7 और 8 की अलग पीडीएफ बन जाएगी।'
+      }
+    ],
+    seoTitle: 'Split PDF Online Free — Extract Specific PDF Pages | Dream Pixel Khatima',
+    seoDescription: 'Extract specific pages or page ranges from any PDF online for free. Fast, secure, and private in-browser PDF splitter.',
+    keywords: ['split pdf online free', 'extract pages from pdf', 'pdf page separator', 'split pdf khatima']
+  },
+  {
+    id: 'format-converter',
+    nameEn: 'Image Format Converter (JPG/PNG/WEBP)',
+    nameHi: 'इमेज फॉर्मेट कनवर्टर (PNG ⇄ JPG ⇄ WEBP)',
+    taglineEn: 'Change image format seamlessly between JPG, PNG, WEBP and SVG instantly.',
+    taglineHi: 'पीएनजी, जेपीजी और वेबपी फॉर्मेट में बिना किसी रुकावट के तुरंत बदलें।',
+    category: 'utility',
+    categoryLabelEn: 'Smart Utilities & QR',
+    categoryLabelHi: 'क्यूआर व कनवर्टर',
+    badge: 'Instant Convert',
+    iconName: 'RefreshCw',
+    shortDescEn: 'Convert PNG to JPG, WEBP to PNG, or JPG to WEBP with transparent background handling.',
+    shortDescHi: 'पीएनजी को जेपीजी में, वेबपी को पीएनजी में या किसी भी इमेज को मनचाहे फॉर्मेट में बदलें।',
+    longDescriptionEn: 'Different government portals and websites require specific file formats (some require only JPG, while graphic designers need PNG or modern WEBP). Our universal image converter transforms any image format instantly with automatic background filling for transparent PNGs when converting to JPEG.',
+    longDescriptionHi: 'अलग-अलग वेबसाइट और फॉर्म अलग-अलग फॉर्मेट (जैसे सिर्फ JPG या PNG) मांगते हैं। यह टूल किसी भी फोटो को सेकंडों में आपके मनचाहे फॉर्मेट में बदल देता है।',
+    keyFeaturesEn: [
+      'Supports JPG, PNG, and modern high-efficiency WEBP',
+      'Auto-fills white background for transparent PNGs converted to JPG',
+      'Maintains maximum 95%+ image clarity',
+      'No file size restrictions or account signup required',
+      'Instant conversion in less than half a second'
+    ],
+    keyFeaturesHi: [
+      'JPG, PNG और आधुनिक WEBP फॉर्मेट का पूरा सपोर्ट',
+      'पीएनजी को जेपीजी बनाते समय बैकग्राउंड को ऑटोमैटिक सफेद करता है',
+      '95%+ से अधिक क्रिस्टल क्लियर क्वालिटी सुरक्षित',
+      'बिना किसी रजिस्ट्रेशन या लिमिट के मुफ्त',
+      'आधे सेकंड से भी कम समय में तैयार'
+    ],
+    supportedFormatsEn: 'JPG, PNG, WEBP, BMP, GIF',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: 'Conversion is executed via client-side HTML5 canvas. No files uploaded to servers.',
+    privacyGuaranteeHi: 'सीधे आपके ब्राउज़र में कन्वर्ट होता है। कोई फाइल बाहर नहीं जाती।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Image',
+        titleHi: 'फोटो अपलोड करें',
+        descriptionEn: 'Choose any image file from your device.',
+        descriptionHi: 'अपने डिवाइस से कोई भी इमेज फाइल चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Select Target Format',
+        titleHi: 'नया फॉर्मेट चुनें',
+        descriptionEn: 'Pick JPG, PNG, or WEBP.',
+        descriptionHi: 'JPG, PNG या WEBP में से चुनें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Convert & Download',
+        titleHi: 'कन्वर्ट करें व डाउनलोड करें',
+        descriptionEn: 'Click Convert and save your new file format.',
+        descriptionHi: '"कन्वर्ट" दबाएं और नई फाइल सेव करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'Why do govt portals reject WEBP format photos?',
+        questionHi: 'सरकारी पोर्टल WEBP फॉर्मेट क्यों नहीं लेते?',
+        answerEn: 'Many older government servers only accept standard .jpg or .jpeg files. This tool converts modern WEBP downloads into standard JPG in one click.',
+        answerHi: 'अधिकांश सरकारी पोर्टल केवल .jpg या .jpeg फाइल स्वीकार करते हैं। यह टूल WEBP फोटो को तुरंत मान्य JPG में बदल देता है।'
+      }
+    ],
+    seoTitle: 'Image Format Converter Free — PNG to JPG, WEBP to PNG | Dream Pixel Khatima',
+    seoDescription: 'Convert PNG to JPG, JPG to PNG, and WEBP to JPG online for free. Instant in-browser converter with high clarity and zero watermark.',
+    keywords: ['png to jpg converter free', 'webp to png online', 'image format changer', 'convert picture format']
+  },
+  {
+    id: 'qr-generator',
+    nameEn: 'Instant UPI & URL QR Code Generator',
+    nameHi: 'UPI पेमेंट व लिंक QR कोड जनरेटर (Custom QR Maker)',
+    taglineEn: 'Generate printable QR codes for your UPI ID, phone number, website link or text.',
+    taglineHi: 'अपनी UPI आईडी, व्हाट्सएप या वेबसाइट के लिए हाई-क्वालिटी प्रिंटेबल QR कोड बनाएं।',
+    category: 'utility',
+    categoryLabelEn: 'Smart Utilities & QR',
+    categoryLabelHi: 'क्यूआर व कनवर्टर',
+    badge: 'Custom QR',
+    iconName: 'QrCode',
+    shortDescEn: 'Create custom QR codes for GPay, PhonePe, Paytm, WhatsApp direct chat, or websites with instant PNG export.',
+    shortDescHi: 'Google Pay, PhonePe, Paytm के लिए पेमेंट QR या व्हाट्सएप डायरेक्ट मैसेज का QR कोड बनाएं और प्रिंट करें।',
+    longDescriptionEn: 'Generate crisp, professional vector and raster QR codes for your business, shop counter, or personal use. Create UPI Payment QR codes with custom payee names and fixed amounts (works seamlessly across Google Pay, PhonePe, Paytm, BHIM, and Cred), WhatsApp direct chat links, or website URLs with instant high-resolution PNG download.',
+    longDescriptionHi: 'अपनी दुकान के काउंटर, विजिटिंग कार्ड या सोशल मीडिया के लिए प्रोफेशनल QR कोड बनाएं। Google Pay, PhonePe, Paytm, BHIM के लिए यूपीआई पेमेंट QR (फिक्स अमाउंट सहित), व्हाट्सएप डायरेक्ट चैट QR या वेबसाइट QR बनाकर हाई-रेजोल्यूशन PNG में तुरंत डाउनलोड करें।',
+    keyFeaturesEn: [
+      'UPI Payment QR with payee name and optional fixed amount',
+      'Compatible with all UPI apps: GPay, PhonePe, Paytm, BHIM, Amazon Pay',
+      'WhatsApp Click-to-Chat QR generator with pre-filled message',
+      'Website URL and custom Wi-Fi / text QR support',
+      'High-resolution PNG download with generous white quiet-zone border'
+    ],
+    keyFeaturesHi: [
+      'दुकानदार का नाम और फिक्स अमाउंट सहित UPI पेमेंट QR',
+      'सभी प्रमुख ऐप्स (GPay, PhonePe, Paytm, BHIM) पर 100% काम करता है',
+      'व्हाट्सएप डायरेक्ट चैट QR (पहले से लिखा मैसेज)',
+      'वेबसाइट लिंक और प्लेन टेक्स्ट QR सपोर्ट',
+      'दुकान पर लगाने हेतु प्रिंटेबल हाई क्वालिटी PNG डाउनलोड'
+    ],
+    supportedFormatsEn: 'PNG, SVG',
+    supportedFormatsHi: 'पीएनजी, एसवीजी',
+    privacyGuaranteeEn: 'Generated strictly on your local device via client-side SVG rendering.',
+    privacyGuaranteeHi: 'सीधे आपके फोन में रेंडर होता है। आपका यूपीआई डाटा सुरक्षित रहता है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Choose QR Type',
+        titleHi: 'QR कोड का प्रकार चुनें',
+        descriptionEn: 'Select UPI Payment, Website URL, WhatsApp Chat, or Plain Text.',
+        descriptionHi: 'UPI पेमेंट, वेबसाइट लिंक या व्हाट्सएप चैट में से चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Enter Details',
+        titleHi: 'अपनी जानकारी दर्ज करें',
+        descriptionEn: 'Enter your UPI ID (e.g. 7830842056@okbizaxis), Payee Name, or link.',
+        descriptionHi: 'अपनी UPI आईडी, नाम या वेबसाइट लिंक लिखें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Generate & Download PNG',
+        titleHi: 'QR कोड डाउनलोड करें',
+        descriptionEn: 'Download the printable high-resolution QR image ready for stickers or frames.',
+        descriptionHi: 'दुकान या कार्ड पर लगाने हेतु हाई क्वालिटी QR कोड डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'Will this UPI QR code work on all banking apps?',
+        questionHi: 'क्या यह UPI QR कोड सभी ऐप्स पर काम करेगा?',
+        answerEn: 'Yes! It adheres strictly to the NPCI (National Payments Corporation of India) UPI QR specification, working seamlessly on Google Pay, PhonePe, Paytm, BHIM, Cred, and all bank apps.',
+        answerHi: 'जी हाँ! यह NPCI के आधिकारिक मानकों के अनुसार बनता है और Google Pay, PhonePe, Paytm, BHIM व सभी बैंकिंग ऐप्स पर काम करता है।'
+      }
+    ],
+    seoTitle: 'Free UPI & URL QR Code Generator Online — GPay, PhonePe, Paytm | Dream Pixel Khatima',
+    seoDescription: 'Generate custom UPI Payment QR codes with amount and payee name, WhatsApp chat QR, and Website QR codes for free. High-resolution PNG download.',
+    keywords: ['upi qr code generator free', 'phonepe gpay qr code maker', 'custom qr code generator khatima', 'whatsapp qr code online']
+  }
+];
+
+export function getToolById(id: string): ToolMetadata | undefined {
+  return TOOLS_DATA.find((tool) => tool.id === id);
+}
+
+export function getAllToolIds(): string[] {
+  return TOOLS_DATA.map((tool) => tool.id);
+}
+
+export function getRelatedTools(currentToolId: string, limit: number = 3): ToolMetadata[] {
+  const current = getToolById(currentToolId);
+  if (!current) return TOOLS_DATA.slice(0, limit);
+  
+  // Prefer same category first
+  const sameCat = TOOLS_DATA.filter((t) => t.id !== currentToolId && t.category === current.category);
+  const diffCat = TOOLS_DATA.filter((t) => t.id !== currentToolId && t.category !== current.category);
+  
+  return [...sameCat, ...diffCat].slice(0, limit);
+}

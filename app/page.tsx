@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/language-context';
 import { SERVICES, TESTIMONIALS, FAQS, ServiceItem } from '@/lib/data';
+import { TOOLS_DATA } from '@/lib/tools-data';
 import ServiceIcon from '@/components/ServiceIcon';
 import ServiceDetailModal from '@/components/ServiceDetailModal';
 import { 
@@ -498,6 +499,77 @@ export default function HomePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4.5 Featured Free Online Tools Suite */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-orange-600" />
+                <span>100% Free &amp; Private Browser Tools</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Citizen Digital Tools Suite (फ्री डिजिटल टूल्स)
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Zero server upload. Process PDFs, resize exam photos, and generate UPI QR codes directly inside your web browser.
+              </p>
+            </div>
+            <Link
+              href="/tools"
+              prefetch={true}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-orange-700 shrink-0"
+            >
+              <span>Explore All Free Tools</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {TOOLS_DATA.slice(0, 6).map((tool) => (
+              <div
+                key={tool.id}
+                className="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-orange-500/60 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[11px] font-bold">
+                      {lang === 'hi' ? tool.categoryLabelHi : tool.categoryLabelEn}
+                    </span>
+                    <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                      {tool.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-black text-slate-900 group-hover:text-orange-600 transition-colors">
+                    {lang === 'hi' ? tool.nameHi : tool.nameEn}
+                  </h3>
+
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {lang === 'hi' ? tool.shortDescHi : tool.shortDescEn}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-slate-200/60 flex items-center justify-between">
+                  <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>No Upload Safe</span>
+                  </span>
+
+                  <Link
+                    href={`/tools/${tool.id}`}
+                    className="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition-transform active:scale-95"
+                  >
+                    <span>Use Tool</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
