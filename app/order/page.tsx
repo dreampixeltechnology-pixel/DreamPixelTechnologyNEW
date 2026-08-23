@@ -57,11 +57,11 @@ function OrderContent() {
   const [digitalCategory, setDigitalCategory] = useState(() => {
     return matchedService && matchedService.category === 'digital' ? matchedService.titleEn : 'Website Development';
   });
-  const [budgetRange, setBudgetRange] = useState('₹4,000 - ₹8,000');
+  const [budgetRange, setBudgetRange] = useState('Standard / Business Solution');
   
   // Custom Payment
-  const [customAmount, setCustomAmount] = useState('150');
-  const [paymentNote, setPaymentNote] = useState('PAN Card / Cyber Cafe Service');
+  const [customAmount, setCustomAmount] = useState('');
+  const [paymentNote, setPaymentNote] = useState('Online Cyber / Digital Service');
   
   // Upload & Transaction state
   const [attachedFiles, setAttachedFiles] = useState<string[]>([]);
@@ -70,30 +70,28 @@ function OrderContent() {
   const [orderSuccess, setOrderSuccess] = useState(false);
   const [generatedOrderId, setGeneratedOrderId] = useState('');
 
-  const upiId = '9412901832@upi';
+  const upiId = '7830842056@okbizaxis';
 
   const currentService = SERVICES.find(s => s.id === selectedServiceId) || SERVICES[0];
 
   // Dynamic calculated amount based on service or custom
-  const getAmountNumber = (): number => {
-    if (orderMode === 'direct_pay') {
-      return Number(customAmount) || 100;
+  const getAmountNumber = (): number | null => {
+    if (customAmount && Number(customAmount) > 0) {
+      return Number(customAmount);
     }
-    if (orderMode === 'cyber') {
-      // parse first digits from price estimate
-      const match = currentService.priceEstimate.match(/\d+/);
-      return match ? Number(match[0]) : 150;
-    }
-    // digital agency default initial token
-    return 1000;
+    return null;
   };
 
   const finalAmount = getAmountNumber();
 
   // Generate UPI URI
-  const upiUri = `upi://pay?pa=${upiId}&pn=Dream%20Pixel%20Technology&am=${finalAmount}&cu=INR&tn=${encodeURIComponent(
-    orderMode === 'direct_pay' ? paymentNote : currentService.titleEn
-  )}`;
+  const upiUri = finalAmount 
+    ? `upi://pay?pa=${upiId}&pn=Dream%20Pixel%20Technology&am=${finalAmount}&cu=INR&tn=${encodeURIComponent(
+        orderMode === 'direct_pay' ? paymentNote : currentService.titleEn
+      )}`
+    : `upi://pay?pa=${upiId}&pn=Dream%20Pixel%20Technology&cu=INR&tn=${encodeURIComponent(
+        orderMode === 'direct_pay' ? (paymentNote || 'Payment') : currentService.titleEn
+      )}`;
 
   const handleCopyUpi = () => {
     navigator.clipboard.writeText(upiId);
@@ -133,7 +131,7 @@ function OrderContent() {
 *Phone:* ${customerPhone}
 *Type:* ${orderMode === 'cyber' ? 'Cyber Cafe Service' : orderMode === 'digital' ? 'Digital/Web Project' : 'Direct Online Payment'}
 *Service / Item:* ${orderMode === 'cyber' ? currentService.titleEn : orderMode === 'digital' ? digitalCategory : paymentNote}
-*Amount:* ₹${finalAmount}
+*Amount / Plan:* ${finalAmount ? `₹${finalAmount}` : (orderMode === 'digital' ? budgetRange : 'As per service norms')}
 *Transaction/UTR Ref:* ${transactionId || 'UPI Direct / Pending Verification'}
 *Notes / Brief:* ${projectBrief || 'None'}
 *Files Attached:* ${attachedFiles.length > 0 ? attachedFiles.join(', ') : 'Will send on WhatsApp'}`;
@@ -361,16 +359,17 @@ function OrderContent() {
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                          {lang === 'hi' ? 'अनुमानित बजट' : 'Budget Range'}
+                          {lang === 'hi' ? 'प्रोजेक्ट पैकेज' : 'Project Tier / Requirement'}
                         </label>
                         <select
                           value={budgetRange}
                           onChange={(e) => setBudgetRange(e.target.value)}
                           className="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm outline-hidden"
                         >
-                          <option value="₹1,000 - ₹3,000">₹1,000 - ₹3,000 (Basic / Graphic)</option>
-                          <option value="₹4,000 - ₹8,000">₹4,000 - ₹8,000 (Standard Website / Monthly)</option>
-                          <option value="₹10,000 - ₹20,000+">₹10,000 - ₹20,000+ (Full E-commerce / Agency)</option>
+                          <option value="Starter / Basic Package">Starter / Basic Package (बेसिक / स्टार्टर)</option>
+                          <option value="Standard / Business Growth">Standard / Business Growth (स्टैंडर्ड / बिजनेस)</option>
+                          <option value="Premium / Complete Agency Solution">Premium / Complete Agency Solution (प्रीमियम / सम्पूर्ण)</option>
+                          <option value="Custom Requirement">Custom Requirement (कस्टम आवश्यकता)</option>
                         </select>
                       </div>
                     </div>
@@ -388,17 +387,16 @@ function OrderContent() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                          {lang === 'hi' ? 'भुगतान राशि (₹) *' : 'Amount in Rupees (₹) *'}
+                          {lang === 'hi' ? 'भुगतान राशि (₹) (वैकल्पिक)' : 'Amount in Rupees (₹) (Optional)'}
                         </label>
                         <div className="relative flex items-center">
                           <span className="absolute left-3.5 text-slate-400 font-bold">₹</span>
                           <input
                             type="number"
-                            min="10"
-                            required
+                            min="1"
                             value={customAmount}
                             onChange={(e) => setCustomAmount(e.target.value)}
-                            placeholder="150"
+                            placeholder="Enter amount (e.g. 100)"
                             className="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-base font-bold outline-hidden focus:border-orange-500"
                           />
                         </div>
@@ -548,15 +546,15 @@ function OrderContent() {
                 </div>
 
                 {/* Amount Display */}
-                <div className="text-center py-2 bg-slate-800/80 rounded-2xl border border-slate-700">
+                <div className="text-center py-2.5 px-3 bg-slate-800/80 rounded-2xl border border-slate-700">
                   <span className="text-[11px] text-slate-400 uppercase tracking-wider block">
-                    {lang === 'hi' ? 'भुगतान योग्य कुल राशि' : 'Total Payable Amount'}
+                    {lang === 'hi' ? 'भुगतान योग्य राशि' : 'Payable Amount'}
                   </span>
-                  <div className="text-3xl font-black text-orange-400 mt-0.5">
-                    ₹{finalAmount}
+                  <div className="text-2xl sm:text-3xl font-black text-orange-400 mt-0.5">
+                    {finalAmount ? `₹${finalAmount}` : (lang === 'hi' ? 'स्कैन कर भुगतान करें' : 'Scan to Pay')}
                   </div>
                   <span className="text-[11px] text-slate-400 mt-0.5 block">
-                    Dream Pixel Technology (Khatima)
+                    Dream Pixel Technology (UPI Verified)
                   </span>
                 </div>
 

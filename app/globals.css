@@ -20,7 +20,7 @@
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   perspective: 1000px;
-  animation: marquee 85s linear infinite;
+  animation: marquee 160s linear infinite;
 }
 
 .animate-marquee:hover {

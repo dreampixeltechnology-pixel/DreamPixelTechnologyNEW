@@ -26,7 +26,14 @@ import {
   Laptop,
   Printer,
   FileBadge,
-  QrCode
+  QrCode,
+  Combine,
+  Scissors,
+  FileText,
+  BrainCircuit,
+  PenTool,
+  FileSpreadsheet,
+  Cpu
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -406,6 +413,155 @@ export default function HomePage() {
                 Receive your verified PDF on WhatsApp/Email or collect the physical copy.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3.5. NEW SHOWCASE: 33+ Real Online PDF & AI Intelligence Tools Suite */}
+      <section className="py-14 sm:py-20 bg-slate-950 text-white relative overflow-hidden border-y border-slate-800">
+        {/* Glow Backdrops */}
+        <div className="absolute top-1/2 -left-20 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 -right-20 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold border border-orange-500/30 mb-3">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>100% Free Online Browser Suite</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+                33+ Real PDF &amp; Document AI Tools (ऑनलाइन टूल्स)
+              </h2>
+              <p className="text-sm text-slate-400 mt-2 max-w-2xl">
+                Zero uploads to external servers. Merge, split, compress, convert Office files, sign with touch screen, and summarize documents with Gemini 3.7 AI right in your browser.
+              </p>
+            </div>
+
+            <Link
+              href="/tools"
+              prefetch={true}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-sm font-bold shadow-lg shadow-orange-600/30 transition-all shrink-0"
+            >
+              <span>Launch All 33+ Tools</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Quick Launch Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                id: 'merge-pdf',
+                title: 'Merge PDF',
+                titleHi: 'पीडीएफ मर्ज करें',
+                desc: 'Combine 2+ PDFs in custom sequence into one file.',
+                icon: Combine,
+                badge: 'Popular',
+                color: 'from-orange-500 to-amber-500',
+              },
+              {
+                id: 'compress-pdf',
+                title: 'Compress PDF',
+                titleHi: 'साइज कम करें (KB)',
+                desc: 'Reduce PDF file size for govt portals & email.',
+                icon: Scissors,
+                badge: 'Fast',
+                color: 'from-emerald-500 to-teal-500',
+              },
+              {
+                id: 'word-to-pdf',
+                title: 'Word to PDF',
+                titleHi: 'वर्ड से पीडीएफ',
+                desc: 'Convert DOCX documents into clean printable PDF.',
+                icon: FileText,
+                badge: 'DOCX',
+                color: 'from-blue-500 to-indigo-600',
+              },
+              {
+                id: 'sign-pdf',
+                title: 'Sign PDF',
+                titleHi: 'डिजिटल साइन करें',
+                desc: 'Draw touchscreen signature and stamp onto PDF.',
+                icon: PenTool,
+                badge: 'Touch Pad',
+                color: 'from-cyan-500 to-blue-600',
+              },
+              {
+                id: 'excel-to-pdf',
+                title: 'Excel to PDF',
+                titleHi: 'एक्सेल से पीडीएफ',
+                desc: 'Convert spreadsheets & CSV into formatted tables.',
+                icon: FileSpreadsheet,
+                badge: 'SheetJS',
+                color: 'from-green-600 to-emerald-700',
+              },
+              {
+                id: 'ocr-pdf',
+                title: 'OCR Text Extract',
+                titleHi: 'फोटो से टेक्स्ट निकालें',
+                desc: 'In-browser Hindi & English OCR for scanned docs.',
+                icon: Cpu,
+                badge: 'AI OCR',
+                color: 'from-violet-600 to-purple-600',
+              },
+              {
+                id: 'ai-summarizer',
+                title: 'AI Document Summarizer',
+                titleHi: 'जेमिनी एआई सारांश',
+                desc: 'Executive summaries & key bullet points with Gemini 3.7.',
+                icon: BrainCircuit,
+                badge: 'Gemini AI',
+                color: 'from-rose-500 to-orange-500',
+              },
+              {
+                id: 'protect-pdf',
+                title: 'Protect & Lock',
+                titleHi: 'पासवर्ड सुरक्षा',
+                desc: 'Encrypt private PDFs with strong password locks.',
+                icon: ShieldCheck,
+                badge: 'AES Lock',
+                color: 'from-slate-700 to-slate-900',
+              },
+            ].map((t) => {
+              const Icon = t.icon;
+              return (
+                <Link
+                  key={t.id}
+                  href={`/tools`}
+                  prefetch={true}
+                  className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-orange-500/60 hover:bg-slate-900 transition-all flex flex-col justify-between group shadow-md"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center text-white shadow-md`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800 text-orange-400 border border-slate-700">
+                        {t.badge}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h4 className="text-base font-bold text-white group-hover:text-orange-400 transition-colors">
+                        {t.title}
+                      </h4>
+                      <p className="text-xs text-orange-400/90 font-medium">
+                        {t.titleHi}
+                      </p>
+                      <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {t.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-orange-300">
+                    <span>Open in Suite</span>
+                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

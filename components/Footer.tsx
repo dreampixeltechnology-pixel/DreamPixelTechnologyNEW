@@ -25,9 +25,10 @@ export default function Footer() {
   const quickLinks = [
     { href: '/', labelEn: 'Home', labelHi: 'होम' },
     { href: '/services', labelEn: 'All Services', labelHi: 'सभी सेवाएं' },
+    { href: '/tools', labelEn: 'Free Online Tools (10+)', labelHi: 'मुफ्त ऑनलाइन टूल्स (10+)' },
     { href: '/features', labelEn: 'Why Choose Us', labelHi: 'हमारी खासियत' },
-    { href: '/about', labelEn: 'About Dream Pixel', labelHi: 'हमारे बारे में' },
     { href: '/reviews', labelEn: 'Google Reviews (QR)', labelHi: 'गूगल रिव्यूज व QR' },
+    { href: '/about', labelEn: 'About Dream Pixel', labelHi: 'हमारे बारे में' },
     { href: '/contact', labelEn: 'Contact & Map', labelHi: 'संपर्क व लोकेशन' },
     { href: '/order', labelEn: 'Order & Pay Online', labelHi: 'ऑनलाइन आर्डर व पेमेंट' },
   ];
@@ -222,7 +223,7 @@ export default function Footer() {
             <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">Google Pay</span>
             <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">PhonePe</span>
             <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">Paytm</span>
-            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">BHIM UPI (9412901832@upi)</span>
+            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">BHIM UPI (7830842056@okbizaxis)</span>
             <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">NetBanking</span>
           </div>
 

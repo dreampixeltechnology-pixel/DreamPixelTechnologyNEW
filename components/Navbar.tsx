@@ -22,9 +22,10 @@ import {
 const NAV_LINKS = [
   { href: '/', labelEn: 'Home', labelHi: 'होम' },
   { href: '/services', labelEn: 'Services', labelHi: 'सेवाएं' },
+  { href: '/tools', labelEn: 'PDF & AI Tools (33+)', labelHi: 'पीडीएफ व एआई टूल्स (33+)' },
   { href: '/features', labelEn: 'Why Choose Us', labelHi: 'खासियत' },
-  { href: '/about', labelEn: 'About Us', labelHi: 'हमारे बारे में' },
   { href: '/reviews', labelEn: 'Google Reviews', labelHi: 'रिव्यूज (Google)' },
+  { href: '/about', labelEn: 'About Us', labelHi: 'हमारे बारे में' },
   { href: '/contact', labelEn: 'Contact Us', labelHi: 'संपर्क' },
   { 
     href: '/order', 
