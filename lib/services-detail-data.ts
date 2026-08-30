@@ -60,7 +60,7 @@ export interface ServiceDetailArticle {
   expertTipsEn: string[];
   expertTipsHi: string[];
 
-  // Related Tools in our 33+ tools hub
+  // Related Tools in our tools hub
   relatedToolIds: string[];
 
   // FAQs for Schema & UI
@@ -194,8 +194,8 @@ export const SERVICE_ARTICLES: Record<string, ServiceDetailArticle> = {
       {
         questionEn: 'Can I apply for PAN Card without visiting the cyber cafe?',
         questionHi: 'क्या मैं बिना दुकान आए घर बैठे पैन कार्ड बनवा सकता हूँ?',
-        answerEn: 'Yes! You can simply send your Aadhaar photo and signature on our WhatsApp (7830842056 / 9412901832). We will complete the entire application online, share the acknowledgement receipt, and deliver the card to you.',
-        answerHi: 'हाँ! आप घर बैठे हमारे व्हाट्सएप नंबर 7830842056 पर दस्तावेज भेजकर आवेदन करवा सकते हैं। हम पूरी रसीद और ई-पैन आपको ऑनलाइन भेज देंगे।'
+        answerEn: 'Yes! You can simply send your Aadhaar photo and signature on our WhatsApp (9412901832). We will complete the entire application online, share the acknowledgement receipt, and deliver the card to you.',
+        answerHi: 'हाँ! आप घर बैठे हमारे व्हाट्सएप नंबर 9412901832 पर दस्तावेज भेजकर आवेदन करवा सकते हैं। हम पूरी रसीद और ई-पैन आपको ऑनलाइन भेज देंगे।'
       },
       {
         questionEn: 'Is Aadhaar-PAN linking mandatory?',
@@ -716,8 +716,8 @@ export const SERVICE_ARTICLES: Record<string, ServiceDetailArticle> = {
       {
         questionEn: 'Can I apply for government job forms from home via WhatsApp?',
         questionHi: 'क्या मैं घर बैठे व्हाट्सएप पर डॉक्यूमेंट भेजकर फॉर्म भरवा सकता हूँ?',
-        answerEn: 'Yes! Hundreds of students in Khatima and nearby villages send their marksheets, photo, and signature on WhatsApp 7830842056. We fill the form, send you a preview to verify details, make the fee payment, and send the final PDF.',
-        answerHi: 'हाँ! आप अपने दस्तावेज हमारे व्हाट्सएप नंबर 7830842056 पर भेज सकते हैं। हम फॉर्म भरकर आपको प्रीव्यू दिखाएंगे और आपकी अनुमति के बाद सबमिट कर फाइनल पीडीएफ भेज देंगे।'
+        answerEn: 'Yes! Hundreds of students in Khatima and nearby villages send their marksheets, photo, and signature on WhatsApp 9412901832. We fill the form, send you a preview to verify details, make the fee payment, and send the final PDF.',
+        answerHi: 'हाँ! आप अपने दस्तावेज हमारे व्हाट्सएप नंबर 9412901832 पर भेज सकते हैं। हम फॉर्म भरकर आपको प्रीव्यू दिखाएंगे और आपकी अनुमति के बाद सबमिट कर फाइनल पीडीएफ भेज देंगे।'
       },
       {
         questionEn: 'Do you also provide admit card download and colored prints?',
@@ -1253,7 +1253,7 @@ export function getServiceArticle(slugOrId: string): ServiceDetailArticle | null
     importanceEn: [
       'Save valuable time with zero queues and direct online assistance',
       '100% accuracy and strict data privacy with modern digital infrastructure',
-      'Doorstep delivery and instant WhatsApp updates on 7830842056 / 9412901832',
+      'Doorstep delivery and instant WhatsApp updates on 9412901832',
       'Affordable government norm pricing with printed tax/acknowledgement slips'
     ],
     importanceHi: [

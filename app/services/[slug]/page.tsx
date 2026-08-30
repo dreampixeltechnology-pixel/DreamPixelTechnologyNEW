@@ -83,10 +83,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     publisher: {
       '@type': 'LocalBusiness',
       name: 'Dream Pixel Technology - Cyber Cafe & Digital Agency Khatima',
-      telephone: '+917830842056',
+      telephone: '+919412901832',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Sitarganj Road, Near Big Temple',
+        streetAddress: 'Melaghat Road, Kanjabag',
         addressLocality: 'Khatima',
         addressRegion: 'Uttarakhand',
         postalCode: '262308',
@@ -106,7 +106,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     provider: {
       '@type': 'LocalBusiness',
       name: 'Dream Pixel Technology',
-      telephone: '+917830842056',
+      telephone: '+919412901832',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Khatima',

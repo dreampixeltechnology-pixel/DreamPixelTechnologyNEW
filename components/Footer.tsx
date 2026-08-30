@@ -16,158 +16,242 @@ import {
   ArrowRight,
   CreditCard,
   MessageCircle,
-  ExternalLink
+  Star,
+  ExternalLink,
+  ChevronRight,
+  QrCode
 } from 'lucide-react';
 
 export default function Footer() {
   const { lang } = useLanguage();
 
-  const quickLinks = [
+  const quickPages = [
     { href: '/', labelEn: 'Home', labelHi: 'होम' },
-    { href: '/services', labelEn: 'All Services', labelHi: 'सभी सेवाएं' },
-    { href: '/tools', labelEn: 'Free Online Tools (10+)', labelHi: 'मुफ्त ऑनलाइन टूल्स (10+)' },
+    { href: '/services', labelEn: 'All Services (35+)', labelHi: 'सभी सेवाएं (35+)' },
+    { href: '/tools', labelEn: 'Free Citizen Tools', labelHi: 'मुफ्त डिजिटल टूल्स' },
     { href: '/features', labelEn: 'Why Choose Us', labelHi: 'हमारी खासियत' },
     { href: '/reviews', labelEn: 'Google Reviews (QR)', labelHi: 'गूगल रिव्यूज व QR' },
     { href: '/about', labelEn: 'About Dream Pixel', labelHi: 'हमारे बारे में' },
     { href: '/contact', labelEn: 'Contact & Map', labelHi: 'संपर्क व लोकेशन' },
-    { href: '/order', labelEn: 'Order & Pay Online', labelHi: 'ऑनलाइन आर्डर व पेमेंट' },
+    { href: '/order', labelEn: 'Order & Pay Online', labelHi: 'ऑनलाइन आर्डर व पेमेंट', highlight: true },
   ];
 
   const popularGovtServices = [
-    { labelEn: 'Birth / Death / Marriage Certificate', labelHi: 'जन्म/मृत्यु/विवाह प्रमाण पत्र' },
-    { labelEn: 'PAN Card (New / Correction)', labelHi: 'पैन कार्ड (नया/संशोधन)' },
-    { labelEn: 'Ayushman Bharat Card', labelHi: 'आयुष्मान गोल्डन कार्ड' },
-    { labelEn: 'Parivar Register Nakal', labelHi: 'परिवार रजिस्टर नकल' },
-    { labelEn: 'EPFO PF Withdrawal', labelHi: 'ईपीएफ खाते से पैसा निकासी' },
-    { labelEn: 'Khasra Khatauni (Bhulekh)', labelHi: 'खसरा खतौनी भूलेख' },
-    { labelEn: 'All Online Job & Exam Forms', labelHi: 'सभी ऑनलाइन फॉर्म्स' },
+    { labelEn: 'Birth & Death Certificate', labelHi: 'जन्म व मृत्यु प्रमाण पत्र' },
+    { labelEn: 'Income, Domicile & Caste', labelHi: 'आय, मूल निवास व जाति' },
+    { labelEn: 'PAN Card (New & Correction)', labelHi: 'पैन कार्ड (नया/संशोधन)' },
+    { labelEn: 'Ayushman Bharat Card (5 Lakh)', labelHi: 'आयुष्मान गोल्डन कार्ड' },
+    { labelEn: 'Parivar Register Nakal (e-Swaraj)', labelHi: 'परिवार रजिस्टर नकल' },
+    { labelEn: 'Khasra Khatauni (Bhulekh Land)', labelHi: 'खसरा खतौनी भूलेख' },
+    { labelEn: 'All Govt Job Exam Forms', labelHi: 'सभी सरकारी ऑनलाइन फॉर्म्स' },
   ];
 
   const digitalAgencyServices = [
-    { labelEn: 'Website Development', labelHi: 'वेबसाइट डेवलपमेंट' },
-    { labelEn: 'Digital Marketing & Ads', labelHi: 'डिजिटल मार्केटिंग' },
-    { labelEn: 'Social Media Management', labelHi: 'सोशल मीडिया हैंडलिंग' },
-    { labelEn: 'Video Editing & Reels', labelHi: 'वीडियो एडिटिंग व रील्स' },
-    { labelEn: 'Google Map Business Listing', labelHi: 'गूगल मैप लिस्टिंग' },
-    { labelEn: 'Business WhatsApp Setup', labelHi: 'बिजनेस व्हाट्सएप सेटअप' },
+    { labelEn: 'Custom Website Development', labelHi: 'कस्टम वेबसाइट निर्माण' },
+    { labelEn: 'Digital Marketing & Ads', labelHi: 'डिजिटल विज्ञापन व मार्केटिंग' },
+    { labelEn: 'Social Media Management', labelHi: 'सोशल मीडिया मैनेजमेंट' },
+    { labelEn: 'Video Editing & Insta Reels', labelHi: 'वीडियो एडिटिंग व रील्स' },
+    { labelEn: 'Google Business Profile Setup', labelHi: 'गूगल मैप बिजनेस लिस्टिंग' },
     { labelEn: 'Udyam MSME & Food License', labelHi: 'उद्यम आधार व फूड लाइसेंस' },
+    { labelEn: 'GST & Business Registration', labelHi: 'जीएसटी व बिजनेस रजिस्ट्रेशन' },
+  ];
+
+  const freeTools = [
+    { href: '/tools/pdf-compressor', labelEn: 'PDF Compressor & Merge', labelHi: 'पीडीएफ कंप्रेस व मर्ज' },
+    { href: '/tools/photo-resizer', labelEn: 'Exam Photo & Sign Resizer', labelHi: 'फोटो व साइन रीसाइजर' },
+    { href: '/tools/upi-qr-generator', labelEn: 'Instant UPI QR Code Maker', labelHi: 'डायनेमिक UPI क्यूआर कोड' },
+    { href: '/tools/age-calculator', labelEn: 'Govt Job Age Calculator', labelHi: 'उम्र व पात्रता कैलकुलेटर' },
+    { href: '/tools/image-to-pdf', labelEn: 'Image to PDF Converter', labelHi: 'फोटो से पीडीएफ कनवर्टर' },
   ];
 
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+    <footer className="bg-slate-950 text-slate-300 pt-14 pb-8 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Feature Highlights Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-12 mb-12 border-b border-slate-800">
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-            <div className="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
+        
+        {/* 1. Value Reassurance Grid Banner */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-12 mb-12 border-b border-slate-800/80">
+          
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-white text-sm font-semibold">{lang === 'hi' ? 'घर बैठे 100% काम' : '100% Home Service'}</h4>
-              <p className="text-slate-400 text-xs">{lang === 'hi' ? 'व्हाट्सएप पर डाक्यूमेंट्स भेजें' : 'Send docs on WhatsApp'}</p>
+              <h4 className="text-white text-sm font-bold">{lang === 'hi' ? 'घर बैठे 100% काम' : '100% Home Service'}</h4>
+              <p className="text-slate-400 text-xs mt-0.5">{lang === 'hi' ? 'व्हाट्सएप 9412901832 पर फोटो भेजें' : 'Send docs on WhatsApp 9412901832'}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-white text-sm font-semibold">{lang === 'hi' ? 'सुपर फास्ट सर्विस' : 'Instant & Fast Delivery'}</h4>
-              <p className="text-slate-400 text-xs">{lang === 'hi' ? 'बिना लाइन लगे तुरंत काम' : 'Zero queue & no delays'}</p>
+              <h4 className="text-white text-sm font-bold">{lang === 'hi' ? 'सुपर फास्ट प्रोसेसिंग' : 'Instant Processing'}</h4>
+              <p className="text-slate-400 text-xs mt-0.5">{lang === 'hi' ? 'बिना लाइन लगे डिजिटल डिलीवरी' : 'Verified receipts & PDFs'}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-            <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-white text-sm font-semibold">{lang === 'hi' ? 'ऑनलाइन पेमेंट स्वीकृत' : 'UPI & Online Pay'}</h4>
-              <p className="text-slate-400 text-xs">{lang === 'hi' ? 'GPay, PhonePe, Paytm, UPI' : 'Scan & pay seamlessly'}</p>
+              <h4 className="text-white text-sm font-bold">{lang === 'hi' ? 'सुरक्षित UPI भुगतान' : 'Secure UPI Payments'}</h4>
+              <p className="text-slate-400 text-xs mt-0.5">{lang === 'hi' ? 'BHIM UPI: 7830842056@okbizaxis' : 'UPI ID: 7830842056@okbizaxis'}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-            <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
-              <CheckCircle2 className="w-5 h-5" />
+          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
+              <Star className="w-5 h-5 fill-amber-400" />
             </div>
             <div>
-              <h4 className="text-white text-sm font-semibold">{lang === 'hi' ? '100% भरोसेमंद' : 'Verified & Trusted'}</h4>
-              <p className="text-slate-400 text-xs">{lang === 'hi' ? 'खटीमा का प्रतिष्ठित साइबर कैफे' : 'Serving Khatima faithfully'}</p>
+              <h4 className="text-white text-sm font-bold">{lang === 'hi' ? '5.0 ⭐ गूगल रेटिंग' : '5.0 ⭐ Google Verified'}</h4>
+              <p className="text-slate-400 text-xs mt-0.5">{lang === 'hi' ? '5,000+ संतुष्ट नागरिक व व्यापारी' : '5,000+ happy customers in Khatima'}</p>
             </div>
           </div>
+
         </div>
 
-        {/* Main Footer Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-          {/* Brand Info & Address */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white p-2.5 rounded-xl inline-block shadow-sm">
-              <Logo size="md" />
-            </div>
+        {/* 2. Main Footer Links & Profile Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 mb-12">
+          
+          {/* Brand Story & Address (Col 1-4) */}
+          <div className="lg:col-span-4 space-y-5">
+            {/* Native Dark Mode Logo */}
+            <Logo size="md" theme="dark" />
 
-            <p className="text-slate-300 text-sm leading-relaxed pr-4">
+            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
               {lang === 'hi'
-                ? 'ड्रीम पिक्सल टेक्नोलॉजी (खटीमा) - आपकी सभी सरकारी योजनाओं, प्रमाण पत्रों, ऑनलाइन फॉर्म्स, प्रिंटिंग के साथ-साथ वेबसाइट डेवलपमेंट, डिजिटल मार्केटिंग और सोशल मीडिया मैनेजमेंट का भरोसेमंद केंद्र।'
-                : 'Dream Pixel Technology (Khatima) - Your trusted one-stop destination for citizen e-governance services, government certificates, online forms, along with high-end Website Development, Social Media, and Digital Marketing.'}
+                ? 'ड्रीम पिक्सल टेक्नोलॉजी (खटीमा) — आपके सभी सरकारी प्रमाण पत्रों, ऑनलाइन फॉर्म्स, सीएससी नागरिक सेवाओं, प्रिंटिंग एवं आधुनिक वेबसाइट निर्माण व डिजिटल मार्केटिंग का अग्रणी केंद्र।'
+                : 'Dream Pixel Technology is Khatima’s trusted digital hub for government citizen services, online certificates, entrance exam applications, high-end website development, and business growth.'}
             </p>
 
-            {/* Direct Contact Info */}
-            <div className="space-y-2.5 pt-2 text-sm text-slate-300">
+            {/* Direct Contact Cards */}
+            <div className="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-1" />
-                <span>
-                  <strong>{lang === 'hi' ? 'पता:' : 'Address:'}</strong> Melaghat Road, Kanjabag, Khatima, Uttarakhand (262308)
+                <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                <span className="text-slate-300">
+                  <strong className="text-white">Shop:</strong> Melaghat Road, Kanjabag, Khatima, Uttarakhand (262308)
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <Phone className="w-4 h-4 text-orange-400 shrink-0" />
-                <a href="tel:9412901832" className="text-white font-medium hover:text-orange-400 transition-colors">
+                <a 
+                  href="tel:9412901832" 
+                  className="text-white font-bold hover:text-orange-400 transition-colors"
+                >
                   +91 9412901832
                 </a>
-                <span className="text-slate-500">|</span>
+                <span className="text-slate-600">•</span>
                 <a 
-                  href="https://wa.me/919412901832" 
+                  href="https://wa.me/919412901832?text=Hello%20Dream%20Pixel%20Technology"
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 text-xs font-semibold"
+                  className="text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 font-bold"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <MessageCircle className="w-3.5 h-3.5 fill-current" />
                   WhatsApp
                 </a>
               </div>
 
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-orange-400 shrink-0" />
-                <a href="mailto:dreampixeltechnology@gmail.com" className="text-slate-300 hover:text-orange-400 transition-colors">
+                <a 
+                  href="mailto:dreampixeltechnology@gmail.com" 
+                  className="text-slate-400 hover:text-orange-400 transition-colors truncate"
+                >
                   dreampixeltechnology@gmail.com
                 </a>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Globe className="w-4 h-4 text-orange-400 shrink-0" />
-                <span className="text-slate-300">dreampixeltechnology.in</span>
+                <Clock className="w-4 h-4 text-orange-400 shrink-0" />
+                <span className="text-slate-400">
+                  Mon - Sun: 8:00 AM to 9:00 PM (Daily Open)
+                </span>
               </div>
+            </div>
+
+            {/* Quick WhatsApp Contact Pill */}
+            <div className="pt-2">
+              <a
+                href="https://wa.me/919412901832?text=Hello%20Dream%20Pixel%20Technology,%20I%20want%20to%20apply%20from%20home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold transition-all shadow-xs"
+              >
+                <MessageCircle className="w-4 h-4 fill-current" />
+                <span>{lang === 'hi' ? 'व्हाट्सएप पर कागजात भेजें (9412901832)' : 'Chat on WhatsApp: 9412901832'}</span>
+              </a>
             </div>
           </div>
 
-          {/* Quick Navigation Links */}
-          <div>
-            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
+          {/* Citizen & Govt Services (Col 5-7) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-white text-sm font-extrabold uppercase tracking-wider flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-orange-500"></span>
-              {lang === 'hi' ? 'मुख्य पृष्ठ' : 'Quick Pages'}
+              <span>{lang === 'hi' ? 'सरकारी व नागरिक सेवाएं' : 'Citizen & Govt Services'}</span>
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              {quickLinks.map((link) => (
+            <ul className="space-y-2.5 text-xs sm:text-sm">
+              {popularGovtServices.map((srv, idx) => (
+                <li key={idx}>
+                  <Link 
+                    href="/services" 
+                    prefetch={true}
+                    className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5 group"
+                  >
+                    <ChevronRight className="w-3 h-3 text-slate-600 group-hover:text-orange-400 transition-colors" />
+                    <span>{lang === 'hi' ? srv.labelHi : srv.labelEn}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Digital Agency & Tech Services (Col 8-10) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-white text-sm font-extrabold uppercase tracking-wider flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>{lang === 'hi' ? 'वेबसाइट व डिजिटल मार्केटिंग' : 'Web & Digital Agency'}</span>
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm">
+              {digitalAgencyServices.map((srv, idx) => (
+                <li key={idx}>
+                  <Link 
+                    href="/services" 
+                    prefetch={true}
+                    className="text-slate-400 hover:text-blue-400 transition-colors flex items-center gap-1.5 group"
+                  >
+                    <ChevronRight className="w-3 h-3 text-slate-600 group-hover:text-blue-400 transition-colors" />
+                    <span>{lang === 'hi' ? srv.labelHi : srv.labelEn}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Quick Pages & Free Tools (Col 11-12) */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-white text-sm font-extrabold uppercase tracking-wider flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+              <span>{lang === 'hi' ? 'नेविगेशन' : 'Explore'}</span>
+            </h4>
+            <ul className="space-y-2 text-xs sm:text-sm">
+              {quickPages.map((link) => (
                 <li key={link.href}>
                   <Link 
                     href={link.href}
                     prefetch={true}
-                    className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-1.5"
+                    className={`flex items-center gap-1.5 transition-colors ${
+                      link.highlight
+                        ? 'text-orange-400 font-bold hover:underline'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
                   >
-                    <ArrowRight className="w-3 h-3 text-slate-600" />
+                    <ChevronRight className="w-3 h-3 text-slate-600" />
                     <span>{lang === 'hi' ? link.labelHi : link.labelEn}</span>
                   </Link>
                 </li>
@@ -175,62 +259,30 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Citizen Services */}
-          <div>
-            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              {lang === 'hi' ? 'सरकारी सेवाएं' : 'Govt Services'}
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {popularGovtServices.map((srv, idx) => (
-                <li key={idx}>
-                  <Link 
-                    href="/services" 
-                    className="text-slate-400 hover:text-emerald-400 transition-colors block line-clamp-1"
-                  >
-                    {lang === 'hi' ? srv.labelHi : srv.labelEn}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Digital Agency & Tech Services */}
-          <div>
-            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-              {lang === 'hi' ? 'डिजिटल व टेक सेवाएं' : 'Digital & Tech'}
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {digitalAgencyServices.map((srv, idx) => (
-                <li key={idx}>
-                  <Link 
-                    href="/services" 
-                    className="text-slate-400 hover:text-blue-400 transition-colors block line-clamp-1"
-                  >
-                    {lang === 'hi' ? srv.labelHi : srv.labelEn}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Banner: Payment Modes & Copyright */}
-        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="flex items-center gap-3 flex-wrap justify-center">
-            <span className="text-slate-400 font-medium">{lang === 'hi' ? 'स्वीकृत भुगतान:' : 'Accepted Payments:'}</span>
-            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">Google Pay</span>
-            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">PhonePe</span>
-            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">Paytm</span>
-            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">BHIM UPI (7830842056@okbizaxis)</span>
-            <span className="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">NetBanking</span>
+        {/* 3. Bottom Payment Badges & Copyright Strip */}
+        <div className="pt-8 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          
+          {/* Payment Chips */}
+          <div className="flex items-center gap-2 flex-wrap justify-center md:justify-start">
+            <span className="text-slate-400 font-semibold">{lang === 'hi' ? 'भुगतान माध्यम:' : 'Accepted UPI:'}</span>
+            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-medium">Google Pay</span>
+            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-medium">PhonePe</span>
+            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-medium">Paytm</span>
+            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-orange-900/60 text-orange-400 font-bold">
+              BHIM UPI (7830842056@okbizaxis)
+            </span>
           </div>
 
-          <div className="text-center md:text-right text-slate-400">
+          {/* Copyright */}
+          <div className="text-center md:text-right text-slate-400 space-y-0.5">
             <p>© {new Date().getFullYear()} Dream Pixel Technology, Khatima. All rights reserved.</p>
+            <p className="text-[11px] text-slate-400">Melaghat Road, Kanjabag, Khatima, Uttarakhand (262308)</p>
           </div>
+
         </div>
+
       </div>
     </footer>
   );

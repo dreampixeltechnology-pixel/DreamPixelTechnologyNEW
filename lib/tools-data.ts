@@ -19,7 +19,7 @@ export interface ToolMetadata {
   nameHi: string;
   taglineEn: string;
   taglineHi: string;
-  category: 'pdf' | 'image' | 'govt' | 'utility';
+  category: 'pdf' | 'image' | 'govt' | 'utility' | 'guide';
   categoryLabelEn: string;
   categoryLabelHi: string;
   badge: string;
@@ -42,7 +42,7 @@ export interface ToolMetadata {
 }
 
 export interface ToolCategory {
-  id: 'all' | 'pdf' | 'image' | 'govt' | 'utility';
+  id: 'all' | 'pdf' | 'image' | 'govt' | 'utility' | 'guide';
   nameEn: string;
   nameHi: string;
   icon: string;
@@ -57,7 +57,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     nameHi: 'सभी मुफ्त टूल्स',
     icon: 'Sparkles',
     descriptionEn: 'Browse all browser-based PDF, image, photo & utility tools.',
-    descriptionHi: 'ब्राउज़र आधारित सभी 10+ उपयोगी टूल्स देखें।',
+    descriptionHi: 'ब्राउज़र आधारित सभी उपयोगी डिजिटल टूल्स देखें।',
   },
   {
     id: 'pdf',
@@ -91,9 +91,89 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     descriptionEn: 'Instant UPI QR code generator and image format converter.',
     descriptionHi: 'UPI पेमेंट क्यूआर कोड बनाएं व इमेज फॉर्मेट तुरंत बदलें।',
   },
+  {
+    id: 'guide',
+    nameEn: 'Guides & Knowledge Hub',
+    nameHi: 'गाइड व ब्लॉग ज्ञान केंद्र',
+    icon: 'BookOpen',
+    descriptionEn: 'Citizen guides, eDistrict tutorials, photo specs & cyber cafe tips.',
+    descriptionHi: 'सरकारी योजनाओं, ई-डिस्ट्रिक्ट फॉर्म व परीक्षा फोटो नियमों की पूरी गाइड।',
+  },
 ];
 
 export const TOOLS_DATA: ToolMetadata[] = [
+  {
+    id: 'pdf-compressor',
+    nameEn: 'PDF Size Compressor (Reduce/Increase KB)',
+    nameHi: 'पीडीएफ साइज कम/ज्यादा करें (Compress PDF)',
+    taglineEn: 'Reduce or increase your PDF file size strictly to meet online form upload limits.',
+    taglineHi: 'ऑनलाइन फॉर्म के लिए पीडीएफ का साइज कम या ज्यादा करें।',
+    category: 'pdf',
+    categoryLabelEn: 'PDF Tools',
+    categoryLabelHi: 'पीडीएफ टूल्स',
+    badge: 'Trending',
+    iconName: 'Minimize',
+    shortDescEn: 'Easily compress your scanned PDFs or documents to specific sizes (e.g. under 200KB) for government job forms and portals without losing readability.',
+    shortDescHi: 'सरकारी फॉर्म्स (SSC, UPSC) के लिए अपनी पीडीएफ फाइल का साइज 200KB या 500KB से कम करें। क्वालिटी बिल्कुल साफ रहेगी।',
+    longDescriptionEn: 'Struggling to upload your Aadhaar, Marksheet, or Certificate because the PDF is too large? Our PDF Size Compressor allows you to rasterize and compress your PDF document to fit the strict file size limits of government exam portals (like under 200KB or 500KB). You can adjust the quality slider to increase or decrease the final PDF size while previewing the estimated size.',
+    longDescriptionHi: 'क्या आपकी पीडीएफ फाइल बड़ी होने के कारण फॉर्म में अपलोड नहीं हो रही है? हमारा पीडीएफ साइज कंप्रेसर टूल आपको फाइल को अपनी जरूरत के अनुसार (जैसे 200KB या 500KB से कम) सेट करने की सुविधा देता है। क्वालिटी स्लाइडर से आप फाइल का साइज कम या ज्यादा कर सकते हैं।',
+    keyFeaturesEn: [
+      'Adjustable compression level to meet exact KB requirements',
+      'Client-side processing: Your private documents never leave your device',
+      'Perfect for SSC, UPSC, Bank, and State Police exam forms',
+      'Rasterizes vectors to standard web-ready images for maximum compression'
+    ],
+    keyFeaturesHi: [
+      'जरूरत के अनुसार साइज कम या ज्यादा करने के लिए एडजस्टेबल स्लाइडर',
+      'प्राइवेट और सुरक्षित: कोई सर्वर अपलोड नहीं',
+      'एसएससी, बैंक और राज्य पुलिस भर्ती फॉर्म के लिए बेस्ट',
+      'पूरी पीडीएफ को वेब-फ्रेंडली साइज में आसानी से बदलें'
+    ],
+    supportedFormatsEn: 'PDF (.pdf)',
+    supportedFormatsHi: 'पीडीएफ (.pdf)',
+    privacyGuaranteeEn: '100% Secure. File processing happens directly in your browser. No files are uploaded to our servers.',
+    privacyGuaranteeHi: '100% सुरक्षित। सारा काम आपके फोन या कंप्यूटर में ही होता है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload PDF',
+        titleHi: 'पीडीएफ अपलोड करें',
+        descriptionEn: 'Select the PDF file you want to compress.',
+        descriptionHi: 'वह पीडीएफ चुनें जिसका साइज कम या ज्यादा करना है।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Set Quality',
+        titleHi: 'क्वालिटी सेट करें',
+        descriptionEn: 'Use the slider to choose your desired compression level (Low size vs High quality).',
+        descriptionHi: 'स्लाइडर की मदद से अपनी जरूरत के अनुसार क्वालिटी और साइज सेट करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Compress & Save',
+        titleHi: 'कंप्रेस और सेव करें',
+        descriptionEn: 'Click Compress, check the new file size, and download your optimized PDF.',
+        descriptionHi: 'कंप्रेस बटन दबाएं, नया साइज चेक करें और अपनी पीडीएफ सेव करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'How can I compress my Aadhaar PDF under 200KB?',
+        questionHi: 'आधार पीडीएफ को 200KB से कम कैसे करें?',
+        answerEn: 'Simply upload your Aadhaar PDF, set the compression slider to "Medium" or "High Compression", and process it. If it\'s still large, lower the quality a bit more.',
+        answerHi: 'अपनी आधार पीडीएफ अपलोड करें, स्लाइडर को "मीडियम" या "हाई कंप्रेशन" पर सेट करें और कंप्रेस करें।'
+      },
+      {
+        questionEn: 'Will compressing the PDF make it unreadable?',
+        questionHi: 'क्या कंप्रेस करने से फाइल धुंधली हो जाएगी?',
+        answerEn: 'Our tool optimizes the DPI and JPEG quality intelligently so that documents remain perfectly readable for official verifications even at lower file sizes.',
+        answerHi: 'नहीं! हमारा टूल इस तरह काम करता है कि फाइल का साइज कम होने पर भी वह पढ़ने योग्य और बिल्कुल साफ रहती है।'
+      }
+    ],
+    seoTitle: 'Compress PDF Online Free — Reduce PDF Size in KB | Dream Pixel Khatima',
+    seoDescription: 'Reduce PDF file size in KB online. Compress Aadhaar, Marksheets, and Certificates to 100KB, 200KB, or 500KB for SSC, UPSC, and government job forms.',
+    keywords: ['compress pdf online', 'reduce pdf size in kb', 'pdf size reducer for exam forms', 'compress aadhaar pdf']
+  },
   {
     id: 'merge-pdf',
     nameEn: 'Merge Multiple PDFs',
@@ -791,6 +871,310 @@ export const TOOLS_DATA: ToolMetadata[] = [
     seoTitle: 'Free UPI & URL QR Code Generator Online — GPay, PhonePe, Paytm | Dream Pixel Khatima',
     seoDescription: 'Generate custom UPI Payment QR codes with amount and payee name, WhatsApp chat QR, and Website QR codes for free. High-resolution PNG download.',
     keywords: ['upi qr code generator free', 'phonepe gpay qr code maker', 'custom qr code generator khatima', 'whatsapp qr code online']
+  },
+  {
+    id: 'ai-passport-photo',
+    nameEn: 'AI Passport Photo Maker & Studio Sheet',
+    nameHi: 'एआई पासपोर्ट फोटो मेकर (AI Passport Photo Studio)',
+    taglineEn: 'Generate studio-grade passport photos with AI background replacement, smart framing & 4x6/A4 print sheets.',
+    taglineHi: 'एआई बैकग्राउंड रिप्लेसमेंट, फेस अलाइनमेंट व 4x6/A4 प्रिंटेबल शीट के साथ स्टूडियो जैसी पासपोर्ट फोटो बनाएं।',
+    category: 'govt',
+    categoryLabelEn: 'Govt Exam & Forms',
+    categoryLabelHi: 'सरकारी फॉर्म व परीक्षा',
+    badge: 'AI Studio Pro',
+    iconName: 'Camera',
+    shortDescEn: 'Turn any smartphone portrait into studio-grade passport photos with clean white/blue background, smart crop, DOP stamp, and printable 8/16 photo sheets.',
+    shortDescHi: 'मोबाइल की किसी भी फोटो से 1-क्लिक में साफ सफेद/नीले बैकग्राउंड, फेस सेंटरिंग, नाम-तारीख (DOP) और 8/16 फोटो की प्रिंटेबल शीट तैयार करें।',
+    longDescriptionEn: 'Our AI Passport Photo Studio provides studio-quality photo processing directly in your browser. Upload any regular selfie or camera portrait to instantly isolate and change backgrounds (Pure White, Studio Blue, Soft Gray, or Red), adjust lighting and contrast, add Name & Date of Photo (DOP) banner as mandated by SSC, UPSC, and Police exams, and generate high-resolution 300 DPI 4x6 inch or A4 multi-photo sheets ready for instant printing.',
+    longDescriptionHi: 'हमारा एआई पासपोर्ट फोटो स्टूडियो बिना किसी महंगे सॉफ्टवेयर के आपको अपने फोन से स्टूडियो जैसी पासपोर्ट फोटो बनाने की सुविधा देता है। बैकग्राउंड को तुरंत सफेद, नीला या हल्का ग्रे करें, लाइटिंग और ब्राइटनेस ठीक करें, सरकारी भर्ती फॉर्म के लिए नाम व तारीख (DOP) स्ट्रिप जोड़ें, और 4x6 या A4 साइज प्रिंटेबल शीट जनरेट कर तुरंत डाउनलोड करें।',
+    keyFeaturesEn: [
+      'Smart Background Isolator (Pure White, Studio Blue, Neutral Gray, Red)',
+      'Smart Face Framing, Zoom, & Pan positioning controls',
+      'Name & Date of Photo (DOP) official banner overlay for exam forms',
+      '4x6 Paper (6/8 photos) and A4 Paper (12/16/32 photos) grid generation',
+      'Fine-tune brightness, contrast, and subtle portrait smoothing',
+      '300 DPI High-Resolution PNG & Instant PDF Print Sheet download'
+    ],
+    keyFeaturesHi: [
+      'स्मार्ट बैकग्राउंड चेंजर (सफेद, नीला, ग्रे या लाल रंग)',
+      'फेस सेंटरिंग, जूम और पोजीशन एडजस्ट करने के कंट्रोल्स',
+      'एसएससी व पुलिस परीक्षा हेतु नाम और फोटो की तारीख (DOP) बैनर',
+      '4x6 इंच फोटो पेपर (8 फोटो) व A4 पेपर (16/32 फोटो) ग्रिड',
+      'चेहरे की चमक, कंट्रास्ट और क्लैरिटी ट्यूनिंग',
+      '300 DPI हाई रेजोल्यूशन फोटो व प्रिंटेबल पीडीएफ शीट'
+    ],
+    supportedFormatsEn: 'JPG, PNG, WEBP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, वेबपी',
+    privacyGuaranteeEn: '100% private in-browser HTML5 Canvas processing. Your portrait is never sent to external servers.',
+    privacyGuaranteeHi: 'पूरी प्रोसेसिंग आपके मोबाइल/पीसी के ब्राउज़र में होती है। आपकी फोटो बिल्कुल सुरक्षित है।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Portrait Photo',
+        titleHi: 'अपनी फोटो अपलोड करें',
+        descriptionEn: 'Select any clear front-facing portrait or selfie from your device.',
+        descriptionHi: 'अपने फोन या कंप्यूटर से सामने देखते हुए खींची गई फोटो चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Set Background, DOP & Framing',
+        titleHi: 'बैकग्राउंड, DOP व फ्रेमिंग चुनें',
+        descriptionEn: 'Select background color (White/Blue), adjust zoom, and enter Name/Date if required.',
+        descriptionHi: 'बैकग्राउंड कलर चुनें, जूम सेट करें और आवश्यकतानुसार नाम व तारीख डालें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Generate Sheet & Download',
+        titleHi: 'शीट बनाएं व डाउनलोड करें',
+        descriptionEn: 'Download single HD passport photo or full 8/16-photo printable sheet in PNG or PDF.',
+        descriptionHi: 'सिंगल फोटो या पूरी 8/16 फोटो की शीट PNG या PDF में डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'Which background color is best for Indian government job forms?',
+        questionHi: 'सरकारी नौकरी फॉर्म के लिए कौन सा बैकग्राउंड सही रहता है?',
+        answerEn: 'Most government portals (SSC, UPSC, NTA, UKSSSC, Police) mandate a pure white or very light background with 70-80% face coverage. This tool automatically defaults to the compliant pure white background.',
+        answerHi: 'अधिकांश सरकारी परीक्षाओं (SSC, UPSC, UKSSSC, पुलिस) में सादा सफेद या बहुत हल्का बैकग्राउंड मान्य होता है।'
+      },
+      {
+        questionEn: 'How can I print the generated 4x6 photo sheet at a local shop?',
+        questionHi: 'तैयार 4x6 शीट को दुकान पर कैसे प्रिंट कराएं?',
+        answerEn: 'Simply save the 4x6 PNG or PDF sheet, send it to your local photo lab or cyber cafe via WhatsApp or USB, and ask for a 4x6 inch glossy photo print (which usually costs only ₹10 to ₹20).',
+        answerHi: 'शीट को डाउनलोड करके अपने नजदीकी फोटो स्टूडियो या साइबर कैफे में मात्र ₹10-₹20 में 4x6 ग्लॉसी फोटो पेपर पर प्रिंट करवा सकते हैं।'
+      }
+    ],
+    seoTitle: 'AI Passport Photo Maker Online Free — Background Changer & Print Sheet | Dream Pixel Khatima',
+    seoDescription: 'Create professional passport size photos with AI background changer (white/blue), DOP name stamp, and 4x6 / A4 printable photo grid online for free.',
+    keywords: ['ai passport photo maker free', 'passport photo background changer online', 'passport photo with dop name stamp', '4x6 passport photo sheet generator']
+  },
+  {
+    id: 'pro-file-converter',
+    nameEn: 'Pro Universal File Converter (PDF, Image, Doc)',
+    nameHi: 'प्रो फाइल कनवर्टर (Universal File Converter)',
+    taglineEn: 'Convert PDFs to images, images to PDFs, TXT to PDF, and format changes with multi-file batch export.',
+    taglineHi: 'पीडीएफ से इमेज, इमेज से पीडीएफ, टेक्स्ट से पीडीएफ और सभी इमेज फॉर्मेट्स को आसानी से कन्वर्ट करें।',
+    category: 'utility',
+    categoryLabelEn: 'Smart Utilities & QR',
+    categoryLabelHi: 'क्यूआर व कनवर्टर',
+    badge: 'Universal Pro',
+    iconName: 'RefreshCw',
+    shortDescEn: 'All-in-one file converter: PDF to JPG/PNG pages, Image format transformer, TXT to formatted PDF, and CSV/Table to PDF generator.',
+    shortDescHi: 'ऑल-इन-वन कनवर्टर: पीडीएफ के सभी पेजों को फोटो बनाएं, टेक्स्ट से सुंदर पीडीएफ तैयार करें और किसी भी इमेज का फॉर्मेट तुरंत बदलें।',
+    longDescriptionEn: 'Pro Universal File Converter handles every common document and image conversion requirement without requiring complex software. Extract high-resolution JPG or PNG pages from multi-page PDFs, convert written text, notes, or essays into clean PDF documents with custom font sizes, convert modern WEBP/SVG images to universally accepted JPG/PNG, and export CSV data as clean printable tables.',
+    longDescriptionHi: 'प्रो यूनिवर्सल फाइल कनवर्टर आपके सभी फाइल कन्वर्जन को आसान बनाता है। पीडीएफ के सभी पन्नों को अलग-अलग हाई-रेजोल्यूशन इमेज में निकालें, सादे टेक्स्ट या नोट्स से सुंदर A4 पीडीएफ बनाएं, और किसी भी इमेज फॉर्मेट (WEBP, PNG, JPG, SVG) को एक-दूसरे में बिना क्वालिटी नुकसान के बदलें।',
+    keyFeaturesEn: [
+      'PDF to High-Resolution JPG / PNG page extractor',
+      'Text / Notes to formatted A4 PDF creator with custom margins',
+      'Universal Image Converter (WEBP to JPG, PNG to JPG, SVG to PNG, JPG to WEBP)',
+      'CSV / Spreadsheet table data to formatted PDF generator',
+      'Batch conversion support with one-click individual & multi downloads',
+      'Zero quality degradation and 100% browser-side privacy'
+    ],
+    keyFeaturesHi: [
+      'पीडीएफ पेजों को हाई क्वालिटी JPG / PNG फोटो में अलग करने की सुविधा',
+      'टेक्स्ट व नोट्स को सुंदर A4 पीडीएफ फाइल में बदलने का टूल',
+      'यूनिवर्सल इमेज कनवर्टर (WEBP से JPG, PNG से JPG, SVG से PNG)',
+      'CSV टेबल डाटा से सुंदर प्रिंटेबल पीडीएफ टेबल बनाएं',
+      'एक साथ कई फाइलों को कन्वर्ट करने का सपोर्ट',
+      '100% सुरक्षित और बिना क्वालिटी लॉस के तुरंत कन्वर्जन'
+    ],
+    supportedFormatsEn: 'PDF, JPG, PNG, WEBP, SVG, TXT, CSV',
+    supportedFormatsHi: 'पीडीएफ, जेपीजी, पीएनजी, वेबपी, एसवीजी, टीएक्सटी, सीएसवी',
+    privacyGuaranteeEn: 'All conversions happen strictly on your device via client-side Web APIs and PDF engines. No files are uploaded to any server.',
+    privacyGuaranteeHi: 'सभी कन्वर्जन सीधे आपके डिवाइस में होते हैं। आपकी कोई भी फाइल किसी सर्वर पर अपलोड नहीं होती।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Choose Conversion Mode',
+        titleHi: 'कन्वर्जन मोड चुनें',
+        descriptionEn: 'Select PDF to Images, Text to PDF, Universal Image Converter, or CSV to PDF Table.',
+        descriptionHi: 'पीडीएफ से इमेज, टेक्स्ट से पीडीएफ या इमेज फॉर्मेट कनवर्टर में से चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Upload File or Input Text',
+        titleHi: 'फाइल चुनें या टेक्स्ट लिखें',
+        descriptionEn: 'Upload your source document/image or paste your notes/data.',
+        descriptionHi: 'अपनी फाइल चुनें या जो टेक्स्ट बदलना है उसे पेस्ट करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Convert & Download',
+        titleHi: 'कन्वर्ट करें व डाउनलोड करें',
+        descriptionEn: 'Download the converted files in your desired format instantly.',
+        descriptionHi: 'कन्वर्ट की गई फाइल तुरंत डाउनलोड करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'Can I extract all pages of a 10-page PDF into separate JPG photos?',
+        questionHi: 'क्या 10 पेज की पीडीएफ से सभी पेजों को अलग-अलग फोटो में निकाला जा सकता है?',
+        answerEn: 'Yes! The PDF to Image tool renders each page at high DPI on canvas and lets you download individual page images or all pages in one click.',
+        answerHi: 'जी हाँ! यह टूल पीडीएफ के सभी पेजों को हाई क्वालिटी फोटो में रेंडर करके डाउनलोड की सुविधा देता है।'
+      },
+      {
+        questionEn: 'How to convert WEBP images downloaded from internet to JPG for govt forms?',
+        questionHi: 'इंटरनेट से डाउनलोड WEBP फोटो को फॉर्म के लिए JPG में कैसे बदलें?',
+        answerEn: 'Select Universal Image Converter, upload the WEBP file, choose Target Format as JPG, and click Convert. It will export a standard .jpg file accepted by all websites.',
+        answerHi: 'इमेज कनवर्टर में WEBP फाइल अपलोड करें, JPG चुनें और कन्वर्ट दबाएं। तुरंत मान्य JPG फाइल मिल जाएगी।'
+      }
+    ],
+    seoTitle: 'Pro Universal File Converter Online Free — PDF to JPG, Text to PDF, Image Format | Dream Pixel',
+    seoDescription: 'Convert PDF to JPG, Text to PDF, WEBP to JPG, PNG to JPG, and CSV to PDF online for free. Fast batch conversion with zero watermark.',
+    keywords: ['pro file converter online', 'pdf to jpg converter free', 'text to pdf maker online', 'webp to jpg converter free', 'universal file converter khatima']
+  },
+  {
+    id: 'pro-id-card-printer',
+    nameEn: 'Pro ID Card Printer & Smart PVC Sheet Maker',
+    nameHi: 'प्रो आईडी कार्ड प्रिंटर (Smart PVC ID Card Maker)',
+    taglineEn: 'Align Front & Back of Aadhaar, PAN, Voter & Ayushman cards with exact CR80 dimensions on 4x6 & A4 sheets.',
+    taglineHi: 'आधार, पैन, वोटर व आयुष्मान कार्ड के दोनों हिस्सों को असली 85.6x54mm PVC कार्ड साइज में 4x6 व A4 शीट पर सेट करें।',
+    category: 'govt',
+    categoryLabelEn: 'Govt Exam & Forms',
+    categoryLabelHi: 'सरकारी फॉर्म व परीक्षा',
+    badge: 'CR80 HD PVC',
+    iconName: 'CreditCard',
+    shortDescEn: 'Smart layout generator for PVC ID Cards (Aadhaar, PAN, Voter, Ayushman, Student ID). Creates exact 85.6mm x 54mm dual-sided print sheets with cutting crop marks.',
+    shortDescHi: 'स्मार्ट पीवीसी कार्ड मेकर: आधार, पैन, वोटर व आयुष्मान कार्ड के आगे-पीछे भाग को असली क्रेडिट कार्ड साइज में सेट कर 4x6 या A4 प्रिंटेबल शीट बनाएं।',
+    longDescriptionEn: 'The Pro ID Card Printer & Smart PVC Sheet Maker formats identity documents into standard CR80 credit card specifications (85.6mm x 53.98mm / 3.375" x 2.125" with rounded corner guides). Upload the Front and Back sides of any Aadhaar Card, PAN Card, Voter ID (EPIC), Ayushman Golden Card, Driving License, or Student/Staff ID. The tool automatically applies a PVC Thermal Print Sharpening filter to prevent dull or blurry plastic lamination prints, aligns cutting crop marks, and exports print-ready sheets for 4x6 photo paper or full A4 sheets.',
+    longDescriptionHi: 'प्रो आईडी कार्ड प्रिंटर आपके पहचान पत्रों को अंतरराष्ट्रीय मानक CR80 क्रेडिट कार्ड साइज (85.6mm x 54mm) में परफेक्ट अलाइन करता है। आधार, पैन, वोटर, आयुष्मान या स्कूल आईडी के आगे और पीछे के हिस्से को अपलोड करें। यह टूल पीवीसी लैमिनेशन में धुंधलापन रोकने के लिए एचडी शार्पनेस फिल्टर लगाता है, कटिंग मार्क देता है और 4x6 या A4 शीट पर प्रिंट के लिए तैयार करता है।',
+    keyFeaturesEn: [
+      'Standard CR80 Credit Card dimensions (85.6mm x 53.98mm) at 300 DPI',
+      'Dual-Side Front & Back automatic alignment and spacing',
+      'Preset layouts for Aadhaar, PAN, Voter ID, Ayushman Card, and Driving License',
+      'Choice of 4x6 inch Glossy Sheet (Single Card Front+Back) or A4 Sheet (Multi-card)',
+      'PVC Lamination Sharpness Filter (boosts text clarity & bar/QR codes)',
+      'Precise corner radius guides and scissor cutting crop marks'
+    ],
+    keyFeaturesHi: [
+      'मानक CR80 साइज (85.6mm x 54mm) 300 DPI अल्ट्रा एचडी आउटपुट',
+      'कार्ड के आगे व पीछे (Front & Back) का परफेक्ट अलाइनमेंट',
+      'आधार, पैन, वोटर, आयुष्मान व ड्राइविंग लाइसेंस हेतु रेडीमेड प्रीसेट',
+      '4x6 इंच फोटो शीट या पूरी A4 शीट पर प्रिंट करने का विकल्प',
+      'पीवीसी कार्ड लैमिनेशन हेतु विशेष एचडी शार्पनेस फिल्टर',
+      'काटने में आसानी के लिए कटिंग क्रॉप मार्क व राउंड कॉर्नर गाइड'
+    ],
+    supportedFormatsEn: 'JPG, PNG, PDF (Page snapshots), WEBP',
+    supportedFormatsHi: 'जेपीजी, पीएनजी, पीडीएफ, वेबपी',
+    privacyGuaranteeEn: 'Client-side processing ensures your confidential Aadhaar and PAN documents remain exclusively in your browser memory.',
+    privacyGuaranteeHi: 'आपका आधार व पैन कार्ड 100% सुरक्षित रहता है। कोई डाटा सर्वर पर स्टोर या ट्रांसफर नहीं होता।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Upload Front & Back Sides',
+        titleHi: 'कार्ड के आगे व पीछे का भाग चुनें',
+        descriptionEn: 'Upload the front image and back image of your identity card.',
+        descriptionHi: 'पहचान पत्र के सामने और पीछे की फोटो चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Select Card Type & Paper',
+        titleHi: 'कार्ड प्रकार व पेपर चुनें',
+        descriptionEn: 'Choose card template (Aadhaar/PAN/Voter) and sheet size (4x6 or A4).',
+        descriptionHi: 'कार्ड का नाम चुनें और 4x6 या A4 पेपर साइज सेलेक्ट करें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Download Print-Ready Sheet',
+        titleHi: 'प्रिंटेबल शीट डाउनलोड करें',
+        descriptionEn: 'Download the 300 DPI high-res sheet or PDF ready for direct inkjet or thermal PVC printing.',
+        descriptionHi: '300 DPI शीट डाउनलोड करें और पीवीसी कार्ड या फोटो पेपर पर प्रिंट करें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'What is the exact physical size of an Aadhaar or PAN PVC Smart Card?',
+        questionHi: 'पीवीसी स्मार्ट आधार या पैन कार्ड का असली साइज क्या होता है?',
+        answerEn: 'The international standard CR80 dimensions are 85.60 mm in width by 53.98 mm in height (3.375 x 2.125 inches), exactly like an ATM bank card. This tool generates files matching this exact millimeter specification.',
+        answerHi: 'आधिकारिक CR80 साइज 85.6 मिमी चौड़ाई और 53.98 मिमी ऊंचाई (बिल्कुल एटीएम कार्ड जैसा) होता है। यह टूल इसी एक्यूरेट नाप में फाइल बनाता है।'
+      },
+      {
+        questionEn: 'How to print on PVC card using an inkjet printer at home or cyber cafe?',
+        questionHi: 'इंकजेट प्रिंटर से पीवीसी कार्ड कैसे प्रिंट करें?',
+        answerEn: 'Export the 4x6 or A4 sheet from this tool, print on Dragon PVC Sheet or Inkjet PVC Printable Sheets with high-quality photo settings, laminate with a heat pouch laminator, and punch using a standard PVC card cutter.',
+        answerHi: 'इस टूल से 4x6 या A4 शीट डाउनलोड करें, इंकजेट पीवीसी शीट पर हाई-क्वालिटी प्रिंट करें, लैमिनेशन मशीन से हीट करें और डाई कटर से काटें।'
+      }
+    ],
+    seoTitle: 'Pro ID Card Printer Online Free — Aadhaar, PAN, Voter Smart PVC Card Sheet | Dream Pixel',
+    seoDescription: 'Create CR80 standard 85.6x54mm print sheets for Aadhaar, PAN, Voter, and Ayushman cards on 4x6 and A4 paper for free. Perfect for PVC card printing.',
+    keywords: ['pvc id card printer online', 'aadhaar card pvc print maker', 'pan card print sheet generator', 'cr80 id card size maker', 'pvc card printing khatima']
+  },
+  {
+    id: 'guide-and-blog',
+    nameEn: 'Cyber Cafe Guides, Citizen Tutorials & Blog',
+    nameHi: 'सरकारी योजना गाइड, ई-डिस्ट्रिक्ट ट्यूटोरियल व ब्लॉग',
+    taglineEn: 'Complete step-by-step guides for eDistrict certificates, exam form specs, PM schemes & digital tools.',
+    taglineHi: 'आय, मूल निवास, जाति प्रमाण पत्र, एसएससी फोटो नियम व सरकारी योजनाओं की संपूर्ण चरणबद्ध गाइड।',
+    category: 'guide',
+    categoryLabelEn: 'Guides & Knowledge Hub',
+    categoryLabelHi: 'गाइड व ब्लॉग ज्ञान केंद्र',
+    badge: 'Official Handbook',
+    iconName: 'BookOpen',
+    shortDescEn: 'Comprehensive library of practical guides, document checklists, step-by-step application walkthroughs, and Cyber Cafe expert tips for citizens and students.',
+    shortDescHi: 'उत्तराखंड ई-डिस्ट्रिक्ट प्रमाण पत्र, सरकारी नौकरी फॉर्म, आधार सुधार, आयुष्मान कार्ड व साइबर कैफे बिजनेस टिप्स की आसान भाषा में गाइड व ब्लॉग।',
+    longDescriptionEn: 'The Dream Pixel Citizen Knowledge Hub & Blog offers detailed, verified step-by-step guides on citizen documentation and online services. Learn how to apply for Uttarakhand Income, Domicile (Mool Niwas), Caste, and Character Certificates without middleman hassles, understand exact photo and signature rules for SSC/UPSC/Police recruitment forms, resolve Aadhaar mobile OTP and biometric lock issues, and master essential Cyber Cafe tools.',
+    longDescriptionHi: 'ड्रीम पिक्सल सिटीजन नॉलेज हब और ब्लॉग नागरिकों, विद्यार्थियों और दुकानदारों के लिए उपयोगी गाइड और ब्लॉग प्रदान करता है। उत्तराखंड ई-डिस्ट्रिक्ट पोर्टल से आय, स्थाई निवास व जाति प्रमाण पत्र का आवेदन कैसे करें, एसएससी व पुलिस भर्ती में फोटो-साइन के सही नियम क्या हैं, आधार कार्ड में मोबाइल नंबर लिंक व फिंगरप्रिंट लॉक समस्याओं का समाधान और साइबर कैफे के उपयोगी टिप्स आसान हिंदी व इंग्लिश में पढ़ें।',
+    keyFeaturesEn: [
+      'Step-by-step Uttarakhand eDistrict portal guides with exact document lists',
+      'Govt Exam photo & signature sizing rules to prevent form rejections',
+      'Aadhaar, PAN Card & Ayushman Bharat Card troubleshooting handbooks',
+      'Searchable guide catalog with instant WhatsApp sharing and PDF export',
+      'Direct one-click integration with our in-browser PDF & photo tools',
+      'Regularly updated with latest 2025-2026 government notifications'
+    ],
+    keyFeaturesHi: [
+      'उत्तराखंड ई-डिस्ट्रिक्ट प्रमाण पत्रों की चरणबद्ध गाइड व आवश्यक डाक्यूमेंट्स लिस्ट',
+      'सरकारी नौकरी परीक्षा फॉर्म में फोटो व साइन रिजेक्शन से बचने के नियम',
+      'आधार कार्ड, पैन कार्ड सुधार व आयुष्मान भारत गोल्डन कार्ड गाइड',
+      'सर्च फिल्टर, व्हाट्सएप शेयरिंग व गाइड को पीडीएफ में सेव करने की सुविधा',
+      'गाइड में दिए गए टूल्स पर 1-क्लिक में जाने का सीधा लिंक',
+      'नवीनतम सरकारी नियमों व नोटिफिकेशन के अनुसार 100% वेरीफाइड जानकारी'
+    ],
+    supportedFormatsEn: 'Interactive Web Guides, Printable PDF, WhatsApp Share',
+    supportedFormatsHi: 'इंटरएक्टिव वेब गाइड, प्रिंटेबल पीडीएफ, व्हाट्सएप शेयर',
+    privacyGuaranteeEn: 'Open educational resource for public citizen awareness and cyber cafe operations.',
+    privacyGuaranteeHi: 'नागरिक जागरूकता और छात्र सहायता हेतु 100% निशुल्क ज्ञान केंद्र।',
+    steps: [
+      {
+        stepNumber: 1,
+        titleEn: 'Browse or Search Topic',
+        titleHi: 'टॉपिक खोजें या चुनें',
+        descriptionEn: 'Search for Income Certificate, SSC Photo, Domicile, or PVC printing guides.',
+        descriptionHi: 'आय प्रमाण पत्र, मूल निवास, एसएससी फॉर्म या पीवीसी प्रिंटिंग में से विषय चुनें।'
+      },
+      {
+        stepNumber: 2,
+        titleEn: 'Read Step-by-Step Instructions',
+        titleHi: 'चरणबद्ध गाइड व चेकलिस्ट पढ़ें',
+        descriptionEn: 'Check required documents, official fees, processing timelines, and portal links.',
+        descriptionHi: 'आवश्यक दस्तावेज, शुल्क, सरकारी पोर्टल लिंक और समय-सीमा की पूरी जानकारी देखें।'
+      },
+      {
+        stepNumber: 3,
+        titleEn: 'Use Free Tools or Share',
+        titleHi: 'टूल्स का इस्तेमाल करें या शेयर करें',
+        descriptionEn: 'Directly prepare your files using our free tools or share the guide via WhatsApp.',
+        descriptionHi: 'दिए गए मुफ्त टूल्स से अपनी फाइल तैयार करें या व्हाट्सएप पर दोस्तों को भेजें।'
+      }
+    ],
+    faqs: [
+      {
+        questionEn: 'Are these guides updated for Uttarakhand eDistrict portal (2025-2026)?',
+        questionHi: 'क्या ये गाइड उत्तराखंड ई-डिस्ट्रिक्ट पोर्टल के नए नियमों के अनुसार हैं?',
+        answerEn: 'Yes! All guides are verified against official Uttarakhand government portals (edistrict.uk.gov.in, ssc.gov.in, uidai.gov.in) with up-to-date document checklists and Tehsil verification workflows.',
+        answerHi: 'जी हाँ! सभी गाइड आधिकारिक सरकारी पोर्टलों और तहसील सत्यापन नियमों के अनुसार पूरी तरह अपडेटेड और जांची गई हैं।'
+      },
+      {
+        questionEn: 'Can I share these guide checklists with customers or friends?',
+        questionHi: 'क्या मैं इन गाइड को अपने ग्राहकों या दोस्तों को व्हाट्सएप पर भेज सकता हूँ?',
+        answerEn: 'Yes, every guide includes a one-click "Share via WhatsApp" button that formats the checklist and instructions into a clean text message.',
+        answerHi: 'जी हाँ, प्रत्येक गाइड में "व्हाट्सएप पर शेयर करें" बटन है जिससे पूरी चेकलिस्ट साफ मैसेज के रूप में शेयर हो जाती है।'
+      }
+    ],
+    seoTitle: 'Cyber Cafe Guides, Citizen Tutorials & Govt Exam Blog | Dream Pixel Khatima',
+    seoDescription: 'Read step-by-step guides for Uttarakhand Income & Domicile certificates, SSC exam photo rules, Aadhaar updates, and cyber cafe tips online for free.',
+    keywords: ['cyber cafe guide and blog', 'edistrict uttarakhand income certificate guide', 'ssc photo signature rules guide', 'how to make pvc aadhaar card', 'khatima cyber cafe tutorials']
   }
 ];
 

@@ -47,7 +47,7 @@ export default function FeaturesPage() {
       icon: CreditCard,
       titleEn: 'Flexible Online UPI Payments',
       titleHi: 'आसान ऑनलाइन व UPI भुगतान',
-      descEn: 'Zero cash hassles. Pay safely through Google Pay, PhonePe, Paytm, BHIM UPI (9412901832@upi), or dynamic QR code scan.',
+      descEn: 'Zero cash hassles. Pay safely through Google Pay, PhonePe, Paytm, BHIM UPI (7830842056@okbizaxis), or dynamic QR code scan.',
       descHi: 'खुले पैसों की कोई समस्या नहीं। Google Pay, PhonePe, Paytm, BHIM UPI या QR कोड स्कैन करके सीधे ऑनलाइन भुगतान करें।',
       color: 'bg-blue-50 text-blue-600 border-blue-200',
     },

@@ -65,7 +65,7 @@ export default function ServiceArticleClient({ article, relatedServices }: Props
     `Namaste Dream Pixel Technology Khatima,\n\nI want to apply for *${article.titleEn}* (*${article.titleHi}*).\n\nPlease guide me with the process, required documents, and home service/processing details.`
   );
 
-  const whatsappUrl = `https://wa.me/917830842056?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/919412901832?text=${whatsappMessage}`;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
@@ -441,7 +441,7 @@ export default function ServiceArticleClient({ article, relatedServices }: Props
                   href="/tools"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-all shrink-0 shadow-md"
                 >
-                  <span>Launch 33+ Tools</span>
+                  <span>Launch Free PDF &amp; AI Tools</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -579,15 +579,15 @@ export default function ServiceArticleClient({ article, relatedServices }: Props
                     className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white text-orange-700 hover:bg-orange-50 font-black text-sm shadow-md transition-all active:scale-98"
                   >
                     <MessageCircle className="w-4 h-4 fill-orange-600 text-orange-600" />
-                    <span>Apply via WhatsApp (7830842056)</span>
+                    <span>Apply via WhatsApp (9412901832)</span>
                   </a>
 
                   <a
-                    href="tel:+917830842056"
+                    href="tel:+919412901832"
                     className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-orange-700/60 hover:bg-orange-700 text-white font-bold text-xs border border-white/20 transition-all"
                   >
                     <PhoneCall className="w-3.5 h-3.5" />
-                    <span>Call Helpline: 7830842056</span>
+                    <span>Call Helpline: 9412901832</span>
                   </a>
                 </div>
 

@@ -27,7 +27,9 @@ import {
   Printer,
   ChevronRight,
   Smartphone,
-  Lock
+  Lock,
+  CreditCard,
+  BookOpen
 } from 'lucide-react';
 
 function ToolIcon({ iconName, className }: { iconName: string; className?: string }) {
@@ -52,6 +54,10 @@ function ToolIcon({ iconName, className }: { iconName: string; className?: strin
       return <RefreshCw className={className} />;
     case 'QrCode':
       return <QrCode className={className} />;
+    case 'CreditCard':
+      return <CreditCard className={className} />;
+    case 'BookOpen':
+      return <BookOpen className={className} />;
     default:
       return <FileText className={className} />;
   }

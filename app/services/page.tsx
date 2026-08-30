@@ -232,7 +232,7 @@ function ServicesContent() {
 
                       <div className="grid grid-cols-2 gap-2">
                         <a
-                          href={`https://wa.me/917830842056?text=Hello%20Dream%20Pixel,%20I%20want%20to%20apply%20for%20${encodeURIComponent(service.titleEn)}%20(${encodeURIComponent(service.titleHi)})`}
+                          href={`https://wa.me/919412901832?text=Hello%20Dream%20Pixel,%20I%20want%20to%20apply%20for%20${encodeURIComponent(service.titleEn)}%20(${encodeURIComponent(service.titleHi)})`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold text-center inline-flex items-center justify-center gap-1.5 transition-colors shadow-xs"

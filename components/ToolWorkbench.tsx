@@ -28,8 +28,16 @@ import {
   Camera,
   FileStack,
   Check,
-  AlertCircle
+  AlertCircle,
+  CreditCard,
+  BookOpen
 } from 'lucide-react';
+import AiPassportPhotoWorkbench from './AiPassportPhotoWorkbench';
+import ProFileConverterWorkbench from './ProFileConverterWorkbench';
+import ProIdCardPrinterWorkbench from './ProIdCardPrinterWorkbench';
+import GuideAndBlogWorkbench from './GuideAndBlogWorkbench';
+
+import PdfCompressorWorkbench from './PdfCompressorWorkbench';
 
 interface ToolWorkbenchProps {
   toolId: string;
@@ -1927,6 +1935,31 @@ export default function ToolWorkbench({ toolId, onSuccess }: ToolWorkbenchProps)
             </button>
           </div>
         </motion.div>
+      )}
+
+      {/* 11. AI PASSPORT PHOTO MAKER */}
+      {toolId === 'ai-passport-photo' && (
+        <AiPassportPhotoWorkbench onSuccess={triggerSuccessCelebration} />
+      )}
+
+      {/* 12. PRO UNIVERSAL FILE CONVERTER */}
+      {toolId === 'pro-file-converter' && (
+        <ProFileConverterWorkbench onSuccess={triggerSuccessCelebration} />
+      )}
+
+      {/* 13. PRO ID CARD PRINTER & SMART PVC SHEET */}
+      {toolId === 'pro-id-card-printer' && (
+        <ProIdCardPrinterWorkbench onSuccess={triggerSuccessCelebration} />
+      )}
+
+      {/* 14. CITIZEN GUIDES & BLOG KNOWLEDGE HUB */}
+      {toolId === 'guide-and-blog' && (
+        <GuideAndBlogWorkbench onSuccess={triggerSuccessCelebration} />
+      )}
+
+      {/* 15. PDF COMPRESSOR */}
+      {toolId === 'pdf-compressor' && (
+        <PdfCompressorWorkbench onSuccess={triggerSuccessCelebration} />
       )}
     </div>
   );
